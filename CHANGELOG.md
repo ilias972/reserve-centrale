@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.2.0 — 2026-12-26 (experimental)
+
+Try the application on your own computer with one command.
+
+### Added
+
+- Docker demo: `docker compose up` starts the application with an in-memory PostgreSQL database and four demo accounts.
+- Larger fictitious data set: eight illustrated items, a partly received supplier order and three requests at different stages.
+- Demo data in English, French or Arabic, with `DEMO_LANGUAGE` for Docker and `--language` for `seed_demo`. English is the default.
+- Animated walkthrough and new screenshots in the README.
+- Quality checks and the full test suite on every pull request, and templates for issues and pull requests.
+
+### Fixed
+
+- Texts that stayed in French in the English and Arabic interfaces.
+- An early click on "Cancel my request" that could be lost.
+- Small layout problems on phones, on the sign-in page, search forms and wide tables.
+
+### Upgrading from v0.1.0
+
+- There is no database migration and no dependency change.
+- A backup made with `local_recovery` can only be restored by the version that created it. Make a new backup after upgrading, and keep the v0.1.0 code as long as you may need an older one.
+- A demo database created with v0.1.0 is now reported as partial. Nothing is deleted; create a new demo database.
+
+About ten rarer messages still appear in French. The [limitations](docs/LIMITATIONS.md) of v0.1.0 still apply.
+
 ## v0.1.0 — 2026-11-14 (experimental)
 
 First public experimental release.

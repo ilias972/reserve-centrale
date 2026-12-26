@@ -35,6 +35,7 @@ services:
         condition: service_healthy
     environment:
       DEMO_PORT: "${DEMO_PORT:-8000}"
+      DEMO_LANGUAGE: "${DEMO_LANGUAGE:-en}"
       DJANGO_SETTINGS_MODULE: config.settings.development
       DJANGO_DEBUG: "1"
       ALLOW_FICTITIOUS_DEMO_SEED: "1"

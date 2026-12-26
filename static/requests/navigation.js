@@ -2,8 +2,8 @@
 // Compteurs de travail : lecture seule, même actualisation que les autres listes.
 (() => {
   const counters = [
-    {badge:"pending-request-count",description:"pending-request-description",url:"/api/v1/requests/pending-count",label:n=>window.ReserveI18n.plural("%(count)s demande à traiter","%(count)s demandes à traiter",n)},
-    {badge:"pending-purchase-needs-count",description:"pending-purchase-needs-description",url:"/api/v1/recommendations/pending-count",label:n=>window.ReserveI18n.plural("%(count)s besoin d’achat à traiter","%(count)s besoins d’achat à traiter",n)}
+    {badge:"pending-request-count",description:"pending-request-description",url:"/api/v1/requests/pending-count",label:n=>window.ReserveI18n.format(ngettext("%(count)s demande à traiter","%(count)s demandes à traiter",n),{count:n})},
+    {badge:"pending-purchase-needs-count",description:"pending-purchase-needs-description",url:"/api/v1/recommendations/pending-count",label:n=>window.ReserveI18n.format(ngettext("%(count)s besoin d’achat à traiter","%(count)s besoins d’achat à traiter",n),{count:n})}
   ];
   for(const config of counters){
     const badge=document.getElementById(config.badge);

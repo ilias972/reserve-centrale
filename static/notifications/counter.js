@@ -6,7 +6,7 @@
     const data = await window.ReserveLive.read("/api/v1/notifications/unread-count");
     if (!Number.isSafeInteger(data.unread) || data.unread < 0) throw new Error(gettext("Compteur indisponible"));
     for (const badge of badges) {badge.textContent = String(data.unread); badge.hidden = data.unread === 0;}
-    for (const label of labels) label.textContent = window.ReserveI18n.plural("%(count)s notification non lue", "%(count)s notifications non lues", data.unread);
+    for (const label of labels) label.textContent = window.ReserveI18n.format(ngettext("%(count)s notification non lue", "%(count)s notifications non lues",data.unread),{count:data.unread});
   });
   const list = document.getElementById("notification-list");
   if (list) window.ReserveLive.subscribe(async () => {

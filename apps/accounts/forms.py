@@ -113,7 +113,7 @@ class UserForm(AdminOperationForm):
             query |= Q(pk=user.floor_id)
         self.fields["floor_id"].queryset = Floor.objects.filter(query).order_by("code")
         if user and user.role == User.Role.ADMIN:
-            self.fields["role"].choices = [(User.Role.ADMIN, "Gestionnaire")]
+            self.fields["role"].choices = [(User.Role.ADMIN, User.Role.ADMIN.label)]
         if not self.fields["floor_id"].queryset.exists():
             self.fields["floor_id"].help_text = gettext_lazy(
                 "Créez ou réactivez un unité avant d’affecter un compte demandeur."

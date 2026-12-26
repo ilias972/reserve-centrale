@@ -26,7 +26,7 @@
         const response=await fetch("/api/v1/search-suggestions?"+params,{credentials:"same-origin",cache:"no-store",headers:{"X-Reserve-Background":"1"},signal:controller.signal});
         if(!response.ok)throw new Error(gettext("Suggestions indisponibles"));
         const data=await response.json();if(job!==sequence || text!==input.value.trim() || document.activeElement!==input)return;
-        items=data.suggestions;status.classList.toggle("sr-only",Boolean(items.length));status.textContent=items.length?`${window.ReserveI18n.plural("%(count)s suggestion","%(count)s suggestions",items.length)} — ${gettext("flèches puis Entrée, ou toucher un résultat.")}`:gettext("Aucune suggestion. Vous pouvez lancer la recherche.");
+        items=data.suggestions;status.classList.toggle("sr-only",Boolean(items.length));status.textContent=items.length?`${window.ReserveI18n.format(ngettext("%(count)s suggestion","%(count)s suggestions",items.length),{count:items.length})} — ${gettext("flèches puis Entrée, ou toucher un résultat.")}`:gettext("Aucune suggestion. Vous pouvez lancer la recherche.");
         items.forEach((item,i)=>{const node=document.createElement("li");node.id=`${list.id}-${i}`;node.setAttribute("role","option");node.setAttribute("aria-selected","false");node.dataset.index=String(i);
           if(input.dataset.searchPhotos==="true"){
             const photo=document.createElement(item.photo_url?"img":"span");photo.className="suggestion-photo";

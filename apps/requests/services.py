@@ -100,7 +100,7 @@ def create(execution, resources, payload):
                 {
                     "product_id": str(p.pk),
                     "code": "PRODUCT_NOT_AUTHORIZED",
-                    "message": "Produit non autorisé ou plafond absent.",
+                    "message": gettext("Produit non autorisé ou plafond absent."),
                     "maximum_allowed": 0,
                 }
             )
@@ -117,9 +117,9 @@ def create(execution, resources, payload):
                     "name": p.name,
                     "unit": p.unit,
                     "code": "PRODUCT_UNAVAILABLE" if not maximum else "LIMIT_EXCEEDED",
-                    "message": "Produit indisponible ou en vérification."
+                    "message": gettext("Produit indisponible ou en vérification.")
                     if not maximum
-                    else "Quantité supérieure à la disponibilité ou au plafond.",
+                    else gettext("Quantité supérieure à la disponibilité ou au plafond."),
                     "available": stock.balance.available,
                     "maximum": right.maximum,
                     "maximum_allowed": maximum,

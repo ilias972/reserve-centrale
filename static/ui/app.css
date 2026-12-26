@@ -1154,7 +1154,7 @@ dd {
   margin: 0;
 }
 #cart-lines:empty:before {
-  content: "Votre demande est vide. Utilisez + sur un produit.";
+  content: attr(data-empty);
   display: block;
   text-align: center;
   padding: 24px;

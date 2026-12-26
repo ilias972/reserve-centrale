@@ -5523,6 +5523,26 @@ msgstr "رُفض الملف. اختر صورة صالحة بصيغة JPEG أو P
 msgid "Photographie trop volumineuse (5 Mio maximum par défaut)."
 msgstr "الصورة كبيرة جدًا (الحد الافتراضي 5 ميبيبايت)."
 
+#: apps/catalog/selectors.py:115
+msgid "Demande non autorisée ou plafond absent."
+msgstr "الطلب غير مسموح به أو لم يُحدَّد حدّ أقصى."
+
+#: apps/catalog/selectors.py:117
+msgid "Stock en vérification."
+msgstr "المخزون قيد المراجعة."
+
+#: apps/catalog/selectors.py:119
+msgid "Non inventorié — quantité inconnue."
+msgstr "لم يُجرَد بعد — الكمية غير معروفة."
+
+#: apps/catalog/selectors.py:121
+msgid "Produit en attente d'activation."
+msgstr "المنتج بانتظار التفعيل."
+
+#: apps/catalog/selectors.py:123
+msgid "Indisponible actuellement."
+msgstr "غير متاح حالياً."
+
 #: apps/catalog/views.py:414
 msgid "%(unit)s (%(code)s): %(visibility)s, %(request)s, limit %(maximum)s"
 msgstr "%(unit)s (%(code)s): %(visibility)s، %(request)s، الحد %(maximum)s"
@@ -5631,6 +5651,106 @@ msgstr "الصلاحيات والحدود"
 #: apps/catalog/views.py:473
 msgid "Supplier links"
 msgstr "المورّدون المرتبطون"
+
+#: apps/core/management/commands/seed_demo.py:36
+msgid "Demandeur A — démonstration"
+msgstr "مقدّم الطلب أ — تجريبي"
+
+#: apps/core/management/commands/seed_demo.py:37
+msgid "Demandeur B — démonstration"
+msgstr "مقدّم الطلب ب — تجريبي"
+
+#: apps/core/management/commands/seed_demo.py:38
+msgid "Préparateur — démonstration"
+msgstr "مُجهّز المخزون — تجريبي"
+
+#: apps/core/management/commands/seed_demo.py:41
+msgid "Accueil"
+msgstr "الاستقبال"
+
+#: apps/core/management/commands/seed_demo.py:42
+msgid "Atelier"
+msgstr "الورشة"
+
+#: apps/core/management/commands/seed_demo.py:43
+msgid "Salles de formation"
+msgstr "قاعات التدريب"
+
+#: apps/core/management/commands/seed_demo.py:45
+msgid "Fournitures de bureau"
+msgstr "لوازم مكتبية"
+
+#: apps/core/management/commands/seed_demo.py:45
+msgid "Emballage"
+msgstr "التغليف"
+
+#: apps/core/management/commands/seed_demo.py:46
+msgid "Hygiène"
+msgstr "النظافة"
+
+#: apps/core/management/commands/seed_demo.py:46
+msgid "Maintenance"
+msgstr "الصيانة"
+
+#: apps/core/management/commands/seed_demo.py:49
+msgid "Boîte de rangement"
+msgstr "صندوق تخزين"
+
+#: apps/core/management/commands/seed_demo.py:49
+msgid "boîtes"
+msgstr "صندوق"
+
+#: apps/core/management/commands/seed_demo.py:50
+msgid "Rouleau d’étiquettes"
+msgstr "لفة ملصقات"
+
+#: apps/core/management/commands/seed_demo.py:50
+msgid "rouleaux"
+msgstr "لفة"
+
+#: apps/core/management/commands/seed_demo.py:51
+msgid "Marqueur effaçable"
+msgstr "قلم سبورة بيضاء"
+
+#: apps/core/management/commands/seed_demo.py:51
+msgid "pièces"
+msgstr "قطعة"
+
+#: apps/core/management/commands/seed_demo.py:52
+msgid "Papier A4 (500 feuilles)"
+msgstr "ورق A4 (500 ورقة)"
+
+#: apps/core/management/commands/seed_demo.py:52
+msgid "ramettes"
+msgstr "رزمة"
+
+#: apps/core/management/commands/seed_demo.py:53
+msgid "Gants en nitrile (boîte de 100)"
+msgstr "قفازات نتريل (علبة من 100)"
+
+#: apps/core/management/commands/seed_demo.py:54
+msgid "Gel hydroalcoolique 500 ml"
+msgstr "معقّم اليدين 500 مل"
+
+#: apps/core/management/commands/seed_demo.py:54
+msgid "flacons"
+msgstr "زجاجة"
+
+#: apps/core/management/commands/seed_demo.py:55
+msgid "Piles AA (lot de 10)"
+msgstr "بطاريات AA (عبوة من 10)"
+
+#: apps/core/management/commands/seed_demo.py:55
+msgid "lots"
+msgstr "عبوة"
+
+#: apps/core/management/commands/seed_demo.py:56
+msgid "Ruban adhésif d’emballage"
+msgstr "شريط لاصق للتغليف"
+
+#: apps/core/management/commands/seed_demo.py:142
+msgid "Fournisseur Exemple"
+msgstr "مورّد تجريبي"
 
 #: apps/core/upload_limits.py:30 apps/core/upload_limits.py:120
 #: apps/core/upload_limits.py:147
@@ -6294,6 +6414,18 @@ msgstr "الطلبات المنفذة جزئيًا والمفتوحة"
 msgid "Closed requests"
 msgstr "الطلبات المغلقة"
 
+#: apps/requests/services.py:103
+msgid "Produit non autorisé ou plafond absent."
+msgstr "المنتج غير مسموح به أو لم يُحدَّد حدّ أقصى."
+
+#: apps/requests/services.py:120
+msgid "Produit indisponible ou en vérification."
+msgstr "المنتج غير متاح أو قيد المراجعة."
+
+#: apps/requests/services.py:122
+msgid "Quantité supérieure à la disponibilité ou au plafond."
+msgstr "الكمية تتجاوز المتاح أو الحد الأقصى."
+
 #: apps/requests/states.py:9
 msgid "manque"
 msgstr "نقص"
@@ -6325,3 +6457,11 @@ msgstr "مغلقة"
 #: apps/requests/states.py:28
 msgid "décision Gestionnaire"
 msgstr "قرار المسؤول"
+
+#: scripts/docker_demo.py:35
+msgid "Gestionnaire — démonstration"
+msgstr "المدير — تجريبي"
+
+#: templates/assistant/catalog.html:1
+msgid "Votre demande est vide. Utilisez + sur un produit."
+msgstr "طلبك فارغ. استخدم + على أحد المنتجات."

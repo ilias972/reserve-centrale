@@ -8,9 +8,11 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.db import connection
 from django.test import TransactionTestCase, override_settings
+from django.utils import translation
 
 from apps.accounts.models import AccountGuard, User
 from apps.catalog.models import Category, Floor, Product, Supplier
+from apps.catalog.selectors import product_data
 from apps.inventory.models import StockBalance, StockEntry
 from apps.purchasing.models import OrderLine, PurchaseOrder
 from apps.receiving.models import Receipt
@@ -45,26 +47,31 @@ class DemoSeedTests(TransactionTestCase):
             "ALLOW_FICTITIOUS_DEMO_SEED": "1",
         }
 
-    def _seed(self, output):
+    def _seed(self, output, **options):
         call_command(
             "seed_demo",
             confirm_demo_database=self.database_name,
             stdout=output,
             verbosity=0,
+            **options,
         )
 
     def test_seed_creates_audited_fictional_flow_and_repeat_is_noop(self):
         first_output = io.StringIO()
         with patch.dict(os.environ, self.environment):
             self._seed(first_output)
-        self.assertEqual(Product.objects.filter(code__startswith="DEMO-ITEM-").count(), 3)
+        self.assertEqual(Product.objects.filter(code__startswith="DEMO-ITEM-").count(), 8)
         self.assertEqual(Floor.objects.filter(code__startswith="DEMO-UNIT-").count(), 3)
-        self.assertEqual(Category.objects.count(), 2)
+        self.assertEqual(Category.objects.count(), 4)
         self.assertEqual(Supplier.objects.filter(code="DEMO-SUP-001").count(), 1)
         self.assertEqual(User.objects.count(), 4)
-        self.assertEqual(StockEntry.objects.count(), 6)
-        self.assertEqual(InternalRequest.objects.count(), 1)
-        self.assertEqual(Delivery.objects.count(), 1)
+        # 8 counts, 1 receipt, 5 reserved lines and 3 issued lines.
+        self.assertEqual(StockEntry.objects.count(), 17)
+        self.assertEqual(
+            sorted(InternalRequest.objects.values_list("status", flat=True)),
+            ["DELIVERED", "NEW", "PARTIAL_OPEN"],
+        )
+        self.assertEqual(Delivery.objects.count(), 2)
         self.assertEqual(PurchaseOrder.objects.count(), 1)
         self.assertEqual(Receipt.objects.count(), 1)
 
@@ -113,6 +120,17 @@ class DemoSeedTests(TransactionTestCase):
         self.assertEqual(counts_after, counts_before)
         self.assertIn("aucune donnée modifiée", second_output.getvalue())
         self.assertNotIn("Demo-", second_output.getvalue())
+
+    def test_seed_names_follow_the_requested_language(self):
+        with patch.dict(os.environ, self.environment):
+            self._seed(io.StringIO(), language="en")
+        self.assertEqual(Product.objects.get(code="DEMO-ITEM-001").name, "Storage box")
+        self.assertEqual(Floor.objects.get(code="DEMO-UNIT-A").name, "Reception")
+        self.assertEqual(Supplier.objects.get(code="DEMO-SUP-001").name, "Example Supplier")
+        requester = User.objects.get(username="demo_requester_a")
+        with translation.override("en"):
+            batteries = product_data(Product.objects.get(code="DEMO-ITEM-007"), requester)
+        self.assertEqual(batteries["request_reason"], "Currently unavailable.")
 
     def test_seed_refuses_without_explicit_opt_in_and_writes_nothing(self):
         env = {**self.environment, "ALLOW_FICTITIOUS_DEMO_SEED": "0"}

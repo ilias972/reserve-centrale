@@ -60,9 +60,7 @@ class NavigationBadgeBrowserTests(DeliveryFixtures, StaticLiveServerTestCase):
             self.assertEqual(self.db(cancel_last), 200)
             expect(badge).to_be_hidden(timeout=10000)
             expect(badge).to_have_text("")
-            expect(page.locator("#pending-request-description")).to_have_text(
-                "0 demandes à traiter"
-            )
+            expect(page.locator("#pending-request-description")).to_have_text("0 demande à traiter")
             self.assertEqual(page.evaluate("window.badgePageMarker"), "same-document")
             page.screenshot(path=str(folder / "aucune-demande.png"))
             browser.close()

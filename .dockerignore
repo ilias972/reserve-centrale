@@ -1,0 +1,14 @@
+# Ignore everything, then allow what the demo needs.
+# Local secrets, private photos and backups must never enter an image.
+*
+!apps
+!config
+!locale
+!scripts
+!static
+!templates
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!manage.py
+!requirements.txt
+**/__pycache__

@@ -1,16 +1,39 @@
 # Réserve centrale
 
-**Open-source inventory and internal supply management for organisations.**
+[![CI](https://github.com/ilias972/reserve-centrale/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ilias972/reserve-centrale/actions/workflows/ci.yml)
 
-Réserve centrale is a self-hosted application for teams that manage shared stock and internal supply requests. It records stock, reservations, distributions, supplier orders and receipts in one traceable workspace.
+**Internal supply requests and stock control for organisations. Staff ask, the stockroom delivers, every movement is recorded.**
 
-[View the v0.1.0 experimental release](https://github.com/ilias972/reserve-centrale/releases/tag/v0.1.0)
+Réserve centrale is an open-source, self-hosted application for teams that share a stockroom and still track it in a spreadsheet or on paper slips. Each department sees only the items it may request, up to a set limit. Quantities are reserved as soon as a request is sent, then handed out in full or in part. Managers follow stock, supplier orders and history in one place.
 
-## Screenshots
-
-### Dashboard — English
+The interface is available in English, French and Arabic, with a right-to-left layout for Arabic. The current version, [v0.1.0](https://github.com/ilias972/reserve-centrale/releases/tag/v0.1.0), is an experimental release.
 
 ![English dashboard showing operational counters, empty shortage and purchase-need sections, and one expected supplier order.](docs/screenshots/dashboard-en.png)
+
+## Try it with Docker
+
+You need Git and [Docker](https://docs.docker.com/get-started/get-docker/).
+
+```sh
+git clone https://github.com/ilias972/reserve-centrale.git
+cd reserve-centrale
+docker compose up
+```
+
+The first run downloads and builds the images, so allow a few minutes. When the terminal shows `Demo ready`, open <http://127.0.0.1:8000/connexion> and sign in with one of the accounts it lists. Passwords are random and change at every start.
+
+Follow one request from start to finish, signing out between accounts:
+
+1. As `demo_requester_a`, choose **Make a request**, add a few units and send it. The quantity is reserved at once.
+2. As `demo_preparer`, open **Requests** and take responsibility for it. Lower the quantity, choose **The remainder will be delivered later** and confirm. The rest stays reserved.
+3. As `demo_manager`, open **Movements** to see what left the stockroom, then **Dashboard**.
+4. Switch to French or Arabic with the language selector.
+
+The data is fictitious and kept in memory: press Ctrl+C and it is gone. If port 8000 is already in use, set the `DEMO_PORT` environment variable to another port.
+
+This demo runs a development server for your computer only. Do not expose it to a network. For a lasting installation, see [Local installation](#local-installation).
+
+## Screenshots
 
 ### Inventory — English
 
@@ -46,9 +69,9 @@ All screenshots were captured from the application using its optional fictitious
 
 This is an overview of the common path; the application also supports partial issues, corrections, receipts and exception handling. A distribution to a department is not a measurement of what that department consumed.
 
-## Try it locally
+## Local installation
 
-The project is intended to be installed as a dedicated instance for one organisation. A local demo requires **Python 3.13**, **PostgreSQL**, **GNU gettext** and separate PostgreSQL owner, runtime and test roles. The setup is not a one-command demo: follow the verified steps in [Local installation](docs/INSTALLATION.md), then optionally create fictitious data with [Fictitious demo](docs/DEMO.md).
+The project is intended to be installed as a dedicated instance for one organisation. A local installation requires **Python 3.13**, **PostgreSQL**, **GNU gettext** and separate PostgreSQL owner, runtime and test roles. Follow the verified steps in [Local installation](docs/INSTALLATION.md), then optionally create fictitious data with [Fictitious demo](docs/DEMO.md).
 
 The demo generator prints random passwords once for its fictional accounts. There are no shared or preconfigured demo passwords.
 

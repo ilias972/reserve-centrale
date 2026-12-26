@@ -1,0 +1,91 @@
+"""Start the throwaway demo described in docker-compose.yml.
+
+Follows docs/INSTALLATION.md and docs/DEMO.md on an empty database: migrate, create the
+manager, replace the temporary password, add fictitious data, then start the server.
+"""
+
+import io
+import logging
+import os
+import re
+import secrets
+import sys
+import uuid
+from pathlib import Path
+
+MANAGER = "demo_manager"
+
+
+def run(command, *arguments):
+    from django.core.management import call_command
+
+    output = io.StringIO()
+    call_command(command, *arguments, stdout=output)
+    return output.getvalue()
+
+
+def create_manager():
+    """seed_demo refuses to run until the manager has replaced the temporary password."""
+    from django.test import Client
+
+    from apps.accounts.services import bootstrap_admin
+
+    _, temporary = bootstrap_admin(username=MANAGER, display_name="Gestionnaire — démonstration")
+    password = "Demo-" + secrets.token_urlsafe(32) + "9!"
+    client = Client(SERVER_NAME="127.0.0.1")
+    for path, body in (
+        ("/api/v1/auth/login", {"identifier": MANAGER, "password": temporary}),
+        (
+            "/api/v1/auth/change-password",
+            {"current_password": temporary, "new_password": password},
+        ),
+        ("/api/v1/auth/logout", {}),
+    ):
+        response = client.post(path, body, content_type="application/json")
+        if response.status_code != 200:
+            raise SystemExit(f"Demo setup stopped at {path} (HTTP {response.status_code}).")
+    return password
+
+
+def main():
+    if os.environ.get("ALLOW_FICTITIOUS_DEMO_SEED") != "1":
+        raise SystemExit("Start the demo with: docker compose up")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    os.environ.setdefault("DJANGO_SECRET_KEY", secrets.token_urlsafe(64))
+    os.environ.setdefault("OPERATION_GENERATION", str(uuid.uuid4()))
+
+    import django
+
+    django.setup()
+    # Only log problems, so that the accounts printed below stay on screen.
+    logging.disable(logging.INFO)
+    from apps.accounts.models import User
+
+    print("Creating the database...")
+    run("migrate", "--noinput")
+    if User.objects.exists():
+        raise SystemExit(
+            "This demo already has data. To start a new one, run:\n"
+            "  docker compose down\n"
+            "  docker compose up"
+        )
+
+    print("Adding fictitious data...")
+    password = create_manager()
+    seeded = run("seed_demo", "--confirm-demo-database", os.environ["DATABASE_NAME"])
+    accounts = [(MANAGER, password), *re.findall(r"^(demo_\w+): (\S+)$", seeded, re.MULTILINE)]
+
+    line = "-" * 68
+    print(line)
+    print(f"Demo ready: http://127.0.0.1:{os.environ.get('DEMO_PORT', '8000')}/connexion\n")
+    for username, value in accounts:
+        print(f"{username:<18}{value}")
+    print("\nFictitious data only. Press Ctrl+C to stop; nothing is kept.")
+    print(line)
+
+    # Listens inside the container; docker-compose.yml publishes it on 127.0.0.1 only.
+    run("runserver", "0.0.0.0:8000", "--noreload")
+
+
+if __name__ == "__main__":
+    main()

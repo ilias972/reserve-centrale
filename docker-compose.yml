@@ -1,0 +1,48 @@
+# Throwaway demo on your own computer: docker compose up
+# Every start creates an empty database in memory and fills it with fictitious data.
+# It runs Django's development server in debug mode: never expose it to a network.
+# For a lasting installation, follow docs/INSTALLATION.md instead.
+name: reserve-centrale-demo
+
+services:
+  db:
+    image: postgres:17
+    attach: false
+    environment:
+      POSTGRES_DB: demo_stock_app_local
+      POSTGRES_USER: stock_app_owner
+      POSTGRES_PASSWORD: local-demo-only
+    tmpfs:
+      - /var/lib/postgresql/data
+    ports:
+      # The app service shares this network, so its web port is published here.
+      # PostgreSQL itself is not published.
+      - "127.0.0.1:${DEMO_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "stock_app_owner", "-d", "demo_stock_app_local"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: .
+    pull_policy: build
+    init: true
+    # seed_demo only accepts a database on 127.0.0.1.
+    network_mode: "service:db"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DEMO_PORT: "${DEMO_PORT:-8000}"
+      DJANGO_SETTINGS_MODULE: config.settings.development
+      DJANGO_DEBUG: "1"
+      ALLOW_FICTITIOUS_DEMO_SEED: "1"
+      DATABASE_HOST: 127.0.0.1
+      DATABASE_PORT: "5432"
+      DATABASE_NAME: demo_stock_app_local
+      DATABASE_USER: stock_app_owner
+      DATABASE_PASSWORD: local-demo-only
+      PRIVATE_PHOTO_ROOT: /tmp/photos
+    tmpfs:
+      - /tmp

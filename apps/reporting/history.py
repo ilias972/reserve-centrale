@@ -4,7 +4,7 @@ from itertools import islice
 from uuid import UUID
 
 from django.db.models import Prefetch
-from django.utils import formats
+from django.utils import formats, timezone
 from django.utils.translation import gettext
 
 from apps.accounts.models import User
@@ -21,7 +21,6 @@ from apps.receiving.models import (
 )
 from apps.requests.models import DeliveryCorrection, DeliveryCorrectionLine
 
-from .filters import PARIS
 from .iteration import stream
 
 VENDOR_KINDS = {
@@ -250,7 +249,7 @@ class Batch:
         if correction:
             source = correction.delivery
             date = formats.date_format(
-                source.operation.confirmed_at.astimezone(PARIS), "DATETIME_FORMAT", use_l10n=True
+                timezone.localtime(source.operation.confirmed_at), "DATETIME_FORMAT", use_l10n=True
             )
             text = gettext("Delivery from %(date)s — %(reference)s") % {
                 "date": date,
@@ -274,7 +273,7 @@ class Batch:
         if correction:
             source = correction.receipt
             date = formats.date_format(
-                source.event.operation.confirmed_at.astimezone(PARIS),
+                timezone.localtime(source.event.operation.confirmed_at),
                 "DATETIME_FORMAT",
                 use_l10n=True,
             )

@@ -3,14 +3,13 @@
 from collections import defaultdict
 
 from django.db.models import Count, F, Q, Window
+from django.utils import timezone
 from django.utils.translation import gettext
 
 from apps.cases.classification import open_counts
 from apps.core.policies import check_role
 from apps.purchasing import recommendations
 from apps.purchasing.models import OrderLine, PurchaseOrder
-
-from .filters import PARIS
 
 
 def dashboard(actor):
@@ -79,7 +78,7 @@ def chart(name, data, filters):
     amounts = defaultdict(int)
     for row in data:
         c = row["cells"]
-        amounts[c[0].astimezone(PARIS).date()] += c[8]
+        amounts[timezone.localdate(c[0])] += c[8]
     maximum = max(amounts.values(), default=1) or 1
     return [{"day": k, "quantity": v, "maximum": maximum} for k, v in sorted(amounts.items())]
 

@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from django.db import DatabaseError, close_old_connections, connection, transaction
-from django.test import TransactionTestCase
+from django.test import TransactionTestCase, override_settings
 from django.utils import timezone
 
 from apps.audit.models import AuditEvent
@@ -319,6 +319,12 @@ class PurchaseTests(PurchaseFixtures, TransactionTestCase):
         self.assertEqual(order.external_reference, "")
         self.assertIsNone(order.amount)
         self.assertEqual(order.currency, "")
+
+    @override_settings(TIME_ZONE="Pacific/Kiritimati")
+    def test_today_is_accepted_where_the_day_starts_before_paris(self):
+        # From 10:00 UTC, the local date is already tomorrow for Paris.
+        order = self.buy([self.create_product()], [2])
+        self.assertEqual(order.purchased_on, timezone.localdate())
 
     def test_attestation_supplier_date_and_amount_validations(self):
         p = self.create_product()

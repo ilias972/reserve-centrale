@@ -1,7 +1,6 @@
 """Formats d’affichage français, sans altération des horodatages conservés."""
 
 from datetime import date, datetime
-from zoneinfo import ZoneInfo
 
 from django import template
 from django.utils import formats, timezone
@@ -9,7 +8,6 @@ from django.utils.dateparse import parse_date, parse_datetime
 from django.utils.translation import gettext
 
 register = template.Library()
-PARIS = ZoneInfo("Europe/Paris")
 
 
 def parsed(value):
@@ -29,7 +27,7 @@ def ui_date(value):
     if value is None:
         return gettext("Date indisponible")
     if isinstance(value, datetime):
-        value = timezone.localtime(value, PARIS) if timezone.is_aware(value) else value
+        value = timezone.localtime(value) if timezone.is_aware(value) else value
     return formats.date_format(value, "DATE_FORMAT")
 
 
@@ -40,5 +38,5 @@ def ui_datetime(value):
         return gettext("Date indisponible")
     if not isinstance(value, datetime):
         return ui_date(value)
-    value = timezone.localtime(value, PARIS) if timezone.is_aware(value) else value
+    value = timezone.localtime(value) if timezone.is_aware(value) else value
     return formats.date_format(value, "DATETIME_FORMAT")

@@ -9,14 +9,16 @@ from decimal import Decimal
 from xml.sax.saxutils import escape
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from django.conf import settings
 from django.core import signing
+from django.utils import timezone
 from django.utils.translation import gettext
 
 from apps.core import idempotency
 from apps.core.commands import Command, Effect, register_command
 from apps.core.payloads import invalid_input, payload_hash
 
-from .filters import PARIS, limit, refused
+from .filters import limit, refused
 from .selectors import SCHEMAS, dataset
 from .snapshots import authorize
 
@@ -47,8 +49,8 @@ def cell(value, *, header=False):
     if value is None:
         return "<c/>"
     if isinstance(value, datetime):
-        # Date Excel sans timezone, explicitement convertie en Europe/Paris.
-        value = value.astimezone(PARIS).replace(tzinfo=None)
+        # Date Excel sans timezone, explicitement convertie dans le fuseau de l'installation.
+        value = value.astimezone(timezone.get_default_timezone()).replace(tzinfo=None)
         serial = (value - datetime(1899, 12, 30)).total_seconds() / 86400
         return f'<c s="2"><v>{serial}</v></c>'
     if isinstance(value, date):
@@ -63,7 +65,7 @@ def workbook(name, rows, filters, metadata):
     records = [
         [title],
         [gettext("Extracted at"), metadata["extracted"]],
-        [gettext("Time zone"), "Europe/Paris"],
+        [gettext("Time zone"), settings.TIME_ZONE],
         [
             gettext("Period"),
             gettext("Start inclusive: %(start)s; end exclusive: %(end)s")

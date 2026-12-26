@@ -5,14 +5,14 @@ from urllib.parse import urlencode
 
 from django.http import HttpResponse
 from django.shortcuts import render
-from django.utils import formats
+from django.utils import formats, timezone
 from django.utils.translation import gettext
 
 from apps.accounts.views import endpoint
 from apps.core.api import actor_context
 
 from . import export_jobs, exports, selectors, statistics
-from .filters import PARIS, parse
+from .filters import parse
 from .snapshots import authorize, materialize, snapshot
 
 
@@ -20,7 +20,7 @@ def display(value):
     if value is None:
         return gettext("Non renseigné")
     if isinstance(value, datetime):
-        return formats.date_format(value.astimezone(PARIS), "DATETIME_FORMAT", use_l10n=True)
+        return formats.date_format(timezone.localtime(value), "DATETIME_FORMAT", use_l10n=True)
     if isinstance(value, date):
         return formats.date_format(value, "DATE_FORMAT", use_l10n=True)
     return str(value)

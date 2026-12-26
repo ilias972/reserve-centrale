@@ -12,6 +12,7 @@ from zipfile import ZipFile
 
 from django.db import DatabaseError, close_old_connections, connection
 from django.test import TransactionTestCase, override_settings
+from django.utils import timezone
 
 from apps.accounts.models import User
 from apps.audit.models import AuditEvent
@@ -21,7 +22,7 @@ from apps.inventory.models import StockEntry
 from apps.notifications.models import Outbox
 from apps.receiving.models import QuarantineItem, Receipt
 from apps.reporting import exports, selectors, statistics
-from apps.reporting.filters import PARIS, parse
+from apps.reporting.filters import parse
 from apps.reporting.snapshots import materialize, snapshot
 from tests.test_notifications import NotificationFixtures
 from tests.test_receiving import ReceivingFixtures
@@ -210,8 +211,20 @@ class ReportingTests(NotificationFixtures, TransactionTestCase):
                 (f.upper.astimezone(UTC) - f.lower.astimezone(UTC)).total_seconds() / 3600, hours
             )
         self.assertEqual(
-            datetime(2026, 1, 31, 23, 30, tzinfo=UTC).astimezone(PARIS).date(), date(2026, 2, 1)
+            timezone.localdate(datetime(2026, 1, 31, 23, 30, tzinfo=UTC)), date(2026, 2, 1)
         )
+
+    @override_settings(TIME_ZONE="America/New_York")
+    def test_reports_use_the_time_zone_of_the_installation(self):
+        filters = self.filters(start="2026-03-08", end="2026-03-09")
+        self.assertEqual(filters.lower.isoformat(), "2026-03-08T00:00:00-05:00")
+        self.assertEqual(filters.upper.isoformat(), "2026-03-09T00:00:00-04:00")
+        response = self.export()
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("America/New_York", "".join(sheet(response.content).itertext()))
+        page = self.admin_client.get("/analyses/stocks").content.decode()
+        self.assertIn('data-time-zone="America/New_York"', page)
+        self.assertNotIn("Europe/Paris", page)
 
     def test_exclusive_end(self):
         with patch(

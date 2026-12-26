@@ -5200,8 +5200,8 @@ msgid "Réceptions suivantes"
 msgstr "المزيد من الإيصالات"
 
 #: templates/reporting/analysis.html:2
-msgid "Europe/Paris · Extraction du"
-msgstr "Europe/Paris · تم التصدير في"
+msgid "Extraction du"
+msgstr "تم التصدير في"
 
 #: templates/reporting/analysis.html:2
 msgid "Retour à mon compte"

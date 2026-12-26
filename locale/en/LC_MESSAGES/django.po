@@ -5188,8 +5188,8 @@ msgid "Réceptions suivantes"
 msgstr "More receipts"
 
 #: templates/reporting/analysis.html:2
-msgid "Europe/Paris · Extraction du"
-msgstr "Europe/Paris · Exported on"
+msgid "Extraction du"
+msgstr "Exported on"
 
 #: templates/reporting/analysis.html:2
 msgid "Retour à mon compte"

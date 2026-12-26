@@ -254,3 +254,41 @@ jobs:
       - name: Stop disposable PostgreSQL service
         if: always()
         run: docker rm --force reserve-ci-postgres >/dev/null 2>&1 || true
+
+  docker-demo:
+    name: Docker demo
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Build and start the demo from the README
+        run: docker compose up --detach
+
+      - name: Wait until the demo answers
+        run: |
+          for attempt in $(seq 1 60); do
+            if docker compose logs app | grep -q "Demo ready" &&
+              curl --fail --silent --output /dev/null http://127.0.0.1:8000/connexion &&
+              curl --fail --silent --output /dev/null http://127.0.0.1:8000/static/ui/app.css; then
+              echo "The demo is ready."
+              exit 0
+            fi
+            if [ -n "$(docker compose ps --all --status exited --quiet)" ]; then
+              break
+            fi
+            sleep 2
+          done
+          echo "The demo did not start." >&2
+          exit 1
+
+      - name: Show the logs, without the demo passwords
+        if: failure()
+        run: docker compose logs | sed -E 's/(demo_[a-z_]+ +)[^ ]+$/\1[hidden]/'
+
+      - name: Stop the demo
+        if: always()
+        run: docker compose down

@@ -6,13 +6,14 @@ Aucun seuil de temps dépendant du matériel ; les durées sont des benchmarks.
 import io
 import json
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from unittest.mock import patch
 from zipfile import ZipFile
 
 from django.db import close_old_connections, connection
 from django.test import TransactionTestCase, override_settings
 from django.test.utils import CaptureQueriesContext
+from django.utils import timezone
 
 from apps.accounts.models import User
 from apps.core.errors import BusinessError
@@ -180,7 +181,11 @@ class ReportingPerformanceTests(NotificationFixtures, TransactionTestCase):
 
     def test_history_search_and_role_filters_return_matching_rows(self):
         request, _, _ = self.rich_facts()
-        period = {"start": "2026-10-01", "end": "2026-12-01"}
+        today = timezone.localdate()
+        period = {
+            "start": (today - timedelta(days=1)).isoformat(),
+            "end": (today + timedelta(days=1)).isoformat(),
+        }
         search = self.data("history", q=request.reference, **period)
         self.assertTrue(search)
         self.assertTrue(any(request.reference in str(row["cells"]) for row in search))

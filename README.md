@@ -8,7 +8,7 @@ Réserve centrale is an open-source, self-hosted application for teams that shar
 
 The interface is available in English, French and Arabic, with a right-to-left layout for Arabic. The current version, [v0.1.0](https://github.com/ilias972/reserve-centrale/releases/tag/v0.1.0), is an experimental release.
 
-![English dashboard showing operational counters, empty shortage and purchase-need sections, and one expected supplier order.](docs/screenshots/dashboard-en.png)
+![Animated walkthrough: a requester sends a request, the stockroom hands out part of it, the movement appears in the history, and the dashboard switches from English to French and Arabic.](docs/screenshots/demo.gif)
 
 ## Try it with Docker
 
@@ -27,7 +27,7 @@ Follow one request from start to finish, signing out between accounts:
 1. As `demo_requester_a`, choose **Make a request**, add a few units and send it. The quantity is reserved at once.
 2. As `demo_preparer`, open **Requests** and take responsibility for it. Lower the quantity, choose **The remainder will be delivered later** and confirm. The rest stays reserved.
 3. As `demo_manager`, open **Movements** to see what left the stockroom, then **Dashboard**.
-4. Switch to French or Arabic with the language selector.
+4. Switch to French or Arabic with the language selector. To get the demo data in that language too, set the `DEMO_LANGUAGE` environment variable to `fr` or `ar` before starting.
 
 The data is fictitious and kept in memory: press Ctrl+C and it is gone. If port 8000 is already in use, set the `DEMO_PORT` environment variable to another port.
 
@@ -35,17 +35,21 @@ This demo runs a development server for your computer only. Do not expose it to 
 
 ## Screenshots
 
+### Dashboard — English
+
+![English dashboard showing two items to order, one item out of stock, purchase recommendations and one expected supplier order.](docs/screenshots/dashboard-en.png)
+
 ### Inventory — English
 
-![English stock page showing search, filters, available quantities and three fictional items.](docs/screenshots/inventory-en.png)
+![English stock page showing search, filters, and the on-hand, reserved and available quantities of illustrated fictional items.](docs/screenshots/inventory-en.png)
 
 ### Internal requests — French
 
-![French personal requests page with a fictional partially delivered request.](docs/screenshots/requests-fr.png)
+![French request list with three fictional requests: partially delivered, new and delivered.](docs/screenshots/requests-fr.png)
 
-### Dashboard — Arabic, right to left
+### Make a request — Arabic, right to left
 
-![Arabic dashboard rendered right to left, with operational counters and a fictional expected order.](docs/screenshots/arabic-rtl.png)
+![Arabic request page rendered right to left, with illustrated fictional items and an empty selection.](docs/screenshots/arabic-rtl.png)
 
 All screenshots were captured from the application using its optional fictitious demo data. They contain no organisation data.
 

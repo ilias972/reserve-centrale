@@ -10,7 +10,7 @@ Try the application on your own computer with one command.
 - Larger fictitious data set: eight illustrated items, a partly received supplier order and three requests at different stages.
 - Demo data in English, French or Arabic, with `DEMO_LANGUAGE` for Docker and `--language` for `seed_demo`. English is the default.
 - Animated walkthrough and new screenshots in the README.
-- Quality checks and the full test suite on every pull request, and templates for issues and pull requests.
+- Quality checks, the full test suite and a start of the Docker demo on every pull request, and templates for issues and pull requests.
 
 ### Fixed
 

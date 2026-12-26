@@ -24,13 +24,16 @@ def run(command, *arguments):
     return output.getvalue()
 
 
-def create_manager():
+def create_manager(language):
     """seed_demo refuses to run until the manager has replaced the temporary password."""
     from django.test import Client
+    from django.utils.translation import gettext, override
 
     from apps.accounts.services import bootstrap_admin
 
-    _, temporary = bootstrap_admin(username=MANAGER, display_name="Gestionnaire — démonstration")
+    with override(language):
+        display_name = gettext("Gestionnaire — démonstration")
+    _, temporary = bootstrap_admin(username=MANAGER, display_name=display_name)
     password = "Demo-" + secrets.token_urlsafe(32) + "9!"
     client = Client(SERVER_NAME="127.0.0.1")
     for path, body in (
@@ -59,7 +62,15 @@ def main():
     django.setup()
     # Only log problems, so that the accounts printed below stay on screen.
     logging.disable(logging.INFO)
+    from django.conf import settings
+
     from apps.accounts.models import User
+
+    language = os.environ.get("DEMO_LANGUAGE", "en")
+    if language not in dict(settings.LANGUAGES):
+        raise SystemExit(f"DEMO_LANGUAGE must be one of: {', '.join(dict(settings.LANGUAGES))}")
+    # The first page opens in the same language as the demo data.
+    settings.LANGUAGE_CODE = language
 
     print("Creating the database...")
     run("migrate", "--noinput")
@@ -71,8 +82,12 @@ def main():
         )
 
     print("Adding fictitious data...")
-    password = create_manager()
-    seeded = run("seed_demo", "--confirm-demo-database", os.environ["DATABASE_NAME"])
+    password = create_manager(language)
+    seeded = run(
+        "seed_demo",
+        f"--language={language}",
+        f"--confirm-demo-database={os.environ['DATABASE_NAME']}",
+    )
     accounts = [(MANAGER, password), *re.findall(r"^(demo_\w+): (\S+)$", seeded, re.MULTILINE)]
 
     line = "-" * 68

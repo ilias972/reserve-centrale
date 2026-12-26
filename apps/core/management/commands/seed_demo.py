@@ -1,17 +1,18 @@
 """Create a small, auditable and entirely fictional local demonstration dataset."""
 
-import io
 import os
 import secrets
 import uuid
+from pathlib import Path
 from types import SimpleNamespace
 
 from django.conf import settings
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management.base import BaseCommand, CommandError
 from django.db import connection
-from django.utils import timezone
-from PIL import Image
+from django.utils import timezone, translation
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import AccountGuard, User
 from apps.catalog.images import upload_photo
@@ -30,20 +31,34 @@ from apps.requests.models import Delivery, InternalRequest, RequestLine
 from apps.requests.services import ensure_registered as register_requests
 
 SEED_CODE = "DEMO-ITEM-001"
+PHOTOS = Path(__file__).resolve().parents[2] / "demo_photos"
 DEMO_USERS = [
-    ("demo_requester_a", User.Role.ASSISTANT, "Demandeur A — démonstration", "DEMO-UNIT-A"),
-    ("demo_requester_b", User.Role.DOCTOR, "Demandeur B — démonstration", "DEMO-UNIT-B"),
-    ("demo_preparer", User.Role.REPLENISHER, "Préparateur — démonstration", None),
+    ("demo_requester_a", User.Role.ASSISTANT, _("Demandeur A — démonstration"), "DEMO-UNIT-A"),
+    ("demo_requester_b", User.Role.DOCTOR, _("Demandeur B — démonstration"), "DEMO-UNIT-B"),
+    ("demo_preparer", User.Role.REPLENISHER, _("Préparateur — démonstration"), None),
 ]
 FLOORS = [
-    ("DEMO-UNIT-A", "Département A"),
-    ("DEMO-UNIT-B", "Département B"),
-    ("DEMO-UNIT-C", "Département C"),
+    ("DEMO-UNIT-A", _("Accueil")),
+    ("DEMO-UNIT-B", _("Atelier")),
+    ("DEMO-UNIT-C", _("Salles de formation")),
 ]
+OFFICE, PACKING = _("Fournitures de bureau"), _("Emballage")
+HYGIENE, MAINTENANCE = _("Hygiène"), _("Maintenance")
+# Code, name, category, unit, counted stock, minimum, target, departments that may request it.
 PRODUCTS = [
-    ("DEMO-ITEM-001", "Boîte de rangement", "Fournitures courantes", "boîte", 20, 3, 12),
-    ("DEMO-ITEM-002", "Rouleau d’étiquettes", "Organisation", "rouleau", 9, 2, 8),
-    ("DEMO-ITEM-003", "Marqueur effaçable", "Organisation", "pièce", 4, 1, 6),
+    ("DEMO-ITEM-001", _("Boîte de rangement"), PACKING, _("boîtes"), 20, 3, 12, "AB"),
+    ("DEMO-ITEM-002", _("Rouleau d’étiquettes"), PACKING, _("rouleaux"), 9, 2, 8, "B"),
+    ("DEMO-ITEM-003", _("Marqueur effaçable"), OFFICE, _("pièces"), 24, 6, 30, "AC"),
+    ("DEMO-ITEM-004", _("Papier A4 (500 feuilles)"), OFFICE, _("ramettes"), 36, 10, 40, "AC"),
+    ("DEMO-ITEM-005", _("Gants en nitrile (boîte de 100)"), HYGIENE, _("boîtes"), 14, 6, 20, "B"),
+    ("DEMO-ITEM-006", _("Gel hydroalcoolique 500 ml"), HYGIENE, _("flacons"), 5, 8, 24, "ABC"),
+    ("DEMO-ITEM-007", _("Piles AA (lot de 10)"), MAINTENANCE, _("lots"), 0, 4, 12, "AB"),
+    ("DEMO-ITEM-008", _("Ruban adhésif d’emballage"), PACKING, _("rouleaux"), 18, 5, 15, "AB"),
+]
+# Requests besides the one for SEED_CODE: requester, quantities, already handed out in full.
+REQUESTS = [
+    ("demo_requester_a", {"DEMO-ITEM-004": 4, "DEMO-ITEM-008": 2}, True),
+    ("demo_requester_b", {"DEMO-ITEM-002": 2, "DEMO-ITEM-005": 1}, False),
 ]
 
 
@@ -56,6 +71,12 @@ class Command(BaseCommand):
             required=True,
             help="Exact database name shown by SELECT current_database().",
         )
+        parser.add_argument(
+            "--language",
+            choices=[code for code, _name in settings.LANGUAGES],
+            default=settings.LANGUAGE_CODE,
+            help="Language of the fictitious names. The interface language is chosen separately.",
+        )
 
     def handle(self, *args, **options):
         database_name = self._current_database()
@@ -65,6 +86,19 @@ class Command(BaseCommand):
             self.stdout.write("Démonstration déjà complète ; aucune donnée modifiée.")
             return
         manager = self._assert_empty_install()
+        with translation.override(options["language"]):
+            passwords = self._create(manager)
+        self._assert_complete_seed()
+
+        self.stdout.write(self.style.SUCCESS("Données fictives créées par les services métier."))
+        self.stdout.write(
+            "Comptes de démonstration — mots de passe aléatoires affichés une seule fois :"
+        )
+        for username, password in passwords.items():
+            self.stdout.write(f"{username}: {password}")
+        self.stdout.write("Ne copiez pas ces mots de passe dans un journal ni dans Git.")
+
+    def _create(self, manager):
         manager_context = ActorContext(manager.pk, manager.auth_version)
         register_catalog()
         register_inventory()
@@ -75,7 +109,7 @@ class Command(BaseCommand):
         created_passwords = {}
         floors = {
             code: self._run(
-                manager_context, "catalog.floor.create", {"code": code, "name": name}, 201
+                manager_context, "catalog.floor.create", {"code": code, "name": str(name)}, 201
             )["resource"]["id"]
             for code, name in FLOORS
         }
@@ -84,7 +118,7 @@ class Command(BaseCommand):
             User.objects.create_user(
                 username,
                 password,
-                display_name=display_name,
+                display_name=str(display_name),
                 role=role,
                 floor_id=floors[floor_code] if floor_code else None,
                 must_change_password=False,
@@ -97,7 +131,7 @@ class Command(BaseCommand):
         }
 
         category_ids = {}
-        for name in sorted({row[2] for row in PRODUCTS}):
+        for name in sorted({str(row[2]) for row in PRODUCTS}):
             result = self._run(manager_context, "catalog.category.create", {"name": name}, 201)
             category_ids[name] = result["resource"]["id"]
         supplier = self._run(
@@ -105,22 +139,22 @@ class Command(BaseCommand):
             "catalog.supplier.create",
             {
                 "code": "DEMO-SUP-001",
-                "name": "Fournisseur Exemple",
+                "name": gettext("Fournisseur Exemple"),
                 "website": "https://example.invalid",
             },
             201,
         )["resource"]
 
         products = []
-        for code, name, category, unit, _initial, minimum, target in PRODUCTS:
+        for code, name, category, unit, _counted, minimum, target, _floors in PRODUCTS:
             result = self._run(
                 manager_context,
                 "catalog.product.create",
                 {
                     "code": code,
-                    "name": name,
-                    "category_id": category_ids[category],
-                    "unit": unit,
+                    "name": str(name),
+                    "category_id": category_ids[str(category)],
+                    "unit": str(unit),
                     "minimum": minimum,
                     "target": target,
                 },
@@ -146,14 +180,15 @@ class Command(BaseCommand):
             201,
         )
 
-        image_bytes = self._demo_image()
         upload_request = SimpleNamespace(
             user=manager, user_session_id=None, correlation_id=uuid.uuid4()
         )
         for product in products:
             product.refresh_from_db()
             upload = SimpleUploadedFile(
-                "fictitious-item.png", image_bytes, content_type="image/png"
+                "fictitious-item.png",
+                (PHOTOS / f"{product.code}.png").read_bytes(),
+                content_type="image/png",
             )
             response = upload_photo(
                 upload_request,
@@ -177,21 +212,16 @@ class Command(BaseCommand):
                 resource_id=product.pk,
             )
 
-        floor_permissions = {
-            "DEMO-ITEM-001": ["DEMO-UNIT-A", "DEMO-UNIT-B"],
-            "DEMO-ITEM-002": ["DEMO-UNIT-B"],
-            "DEMO-ITEM-003": ["DEMO-UNIT-C"],
-        }
-        for product in products:
+        for product, row in zip(products, PRODUCTS, strict=True):
             product.refresh_from_db()
             permissions = [
                 {
-                    "floor_id": floors[floor_code],
+                    "floor_id": floors[f"DEMO-UNIT-{letter}"],
                     "visible": True,
                     "demandable": True,
                     "maximum": 8,
                 }
-                for floor_code in floor_permissions[product.code]
+                for letter in row[7]
             ]
             self._run(
                 manager_context,
@@ -260,48 +290,58 @@ class Command(BaseCommand):
             resource_id=order.pk,
         )
 
-        request_result = self._run(
-            contexts["demo_requester_a"],
+        preparer = contexts["demo_preparer"]
+        for username, quantities, handed_out in REQUESTS:
+            request = self._request(contexts[username], quantities)
+            if handed_out:
+                self._hand_out(preparer, request, "COMPLETE", quantities)
+        # Last, because a complete seed is recognised by this partially issued request.
+        request = self._request(contexts["demo_requester_a"], {SEED_CODE: 3})
+        self._hand_out(preparer, request, "LATER", {SEED_CODE: 2})
+        return created_passwords
+
+    def _request(self, context, quantities):
+        products = Product.objects.in_bulk(quantities, field_name="code")
+        result = self._run(
+            context,
             "requests.create",
-            {"lines": [{"product_id": str(product.pk), "quantity": 3}]},
+            {
+                "lines": [
+                    {"product_id": str(products[code].pk), "quantity": quantity}
+                    for code, quantity in quantities.items()
+                ]
+            },
             201,
         )
-        request = InternalRequest.objects.get(pk=request_result["resource"]["id"])
+        return InternalRequest.objects.get(pk=result["resource"]["id"])
+
+    def _hand_out(self, context, request, mode, quantities):
         self._run(
-            contexts["demo_preparer"],
+            context,
             "requests.claim",
             {"expected_version": request.version},
             200,
             resource_id=request.pk,
         )
         request.refresh_from_db()
-        request_line = RequestLine.objects.get(request=request)
         self._run(
-            contexts["demo_preparer"],
+            context,
             "requests.deliver",
             {
                 "expected_version": request.version,
-                "mode": "LATER",
+                "mode": mode,
                 "lines": [
                     {
-                        "request_line_id": str(request_line.pk),
-                        "delivered_quantity": 2,
+                        "request_line_id": str(line.pk),
+                        "delivered_quantity": quantities[line.product.code],
                         "missing_quantity": 0,
                     }
+                    for line in request.lines.select_related("product")
                 ],
             },
             201,
             resource_id=request.pk,
         )
-        self._assert_complete_seed()
-
-        self.stdout.write(self.style.SUCCESS("Données fictives créées par les services métier."))
-        self.stdout.write(
-            "Comptes de démonstration — mots de passe aléatoires affichés une seule fois :"
-        )
-        for username, password in created_passwords.items():
-            self.stdout.write(f"{username}: {password}")
-        self.stdout.write("Ne copiez pas ces mots de passe dans un journal ni dans Git.")
 
     def _run(self, context, command_type, payload, expected_status, resource_id=None):
         intent_id, key = uuid.uuid4(), uuid.uuid4().hex
@@ -388,12 +428,6 @@ class Command(BaseCommand):
                 f"Génération interrompue à l'étape {stage} (HTTP {actual}). "
                 "Aucune reprise destructive n'est effectuée ; utilisez une nouvelle base dédiée."
             )
-
-    @staticmethod
-    def _demo_image():
-        buffer = io.BytesIO()
-        Image.new("RGB", (160, 120), color=(92, 148, 118)).save(buffer, format="PNG")
-        return buffer.getvalue()
 
     def _assert_complete_seed(self):
         from apps.receiving.models import Receipt as ReceivingReceipt

@@ -31,7 +31,11 @@ Follow one request from start to finish, signing out between accounts:
 
 The data is fictitious and kept in memory: press Ctrl+C and it is gone. If port 8000 is already in use, set the `DEMO_PORT` environment variable to another port.
 
-This demo runs a development server for your computer only. Do not expose it to a network. For a lasting installation, see [Local installation](#local-installation).
+This demo runs a development server for your computer only. Do not expose it to a network.
+
+## Install it on your server
+
+For real use, `deploy/` contains a separate Docker installation: HTTPS, data that stays, a restricted database account, backup and restore. You need a Linux server with Docker. Follow [Install it on your own server](docs/SELF_HOSTING.md).
 
 ## Screenshots
 
@@ -73,9 +77,17 @@ All screenshots were captured from the application using its optional fictitious
 
 This is an overview of the common path; the application also supports partial issues, corrections, receipts and exception handling. A distribution to a department is not a measurement of what that department consumed.
 
-## Local installation
+## Is it right for you?
 
-The project is intended to be installed as a dedicated instance for one organisation. A local installation requires **Python 3.13**, **PostgreSQL**, **GNU gettext** and separate PostgreSQL owner, runtime and test roles. Follow the verified steps in [Local installation](docs/INSTALLATION.md), then optionally create fictitious data with [Fictitious demo](docs/DEMO.md).
+Réserve centrale fits teams whose staff ask for everyday supplies and whose stockroom hands them out: a school, an association, an office, a workshop. Another open-source tool may suit you better:
+
+- [InvenTree](https://inventree.org) for parts, bills of materials and production.
+- [Snipe-IT](https://snipeitapp.com) for equipment and licences assigned to people. It also handles requests for consumables.
+- [Grocy](https://grocy.info) for a household.
+
+## Development setup
+
+To work on the code without Docker, you need **Python 3.13**, **PostgreSQL**, **GNU gettext** and separate PostgreSQL owner, runtime and test roles. Follow the verified steps in [Local installation](docs/INSTALLATION.md), then optionally create fictitious data with [Fictitious demo](docs/DEMO.md).
 
 The demo generator prints random passwords once for its fictional accounts. There are no shared or preconfigured demo passwords.
 
@@ -111,12 +123,16 @@ Bug reports, documentation improvements, focused fixes and translation contribut
 
 - One organisation per installation; this is not a multi-tenant SaaS.
 - The application has not been validated for every organisation or regulated workflow and does not claim medical-regulatory certification.
-- A real deployment needs environment-specific security, TLS, backups, monitoring, retention and update procedures. The local Django development server is not a production server.
+- Whoever runs a real installation remains responsible for the server's security, monitoring, updates and copies of the backups.
 - Email and Web Push transports are disabled by default. Physical iPhone Web Push delivery has not been generally validated.
 - Human review of the Arabic terminology is recommended.
 - No production availability or support guarantee is provided.
 
 See [Limitations](docs/LIMITATIONS.md) before evaluating the software for operational use.
+
+## About this project
+
+Réserve centrale is made by one person, Ilias El Baghdadi, with the help of AI. The code is public, and every change must pass the automated tests before it reaches the main branch. If something looks wrong, please [open an issue](https://github.com/ilias972/reserve-centrale/issues/new/choose).
 
 ## License, third-party notices and security
 

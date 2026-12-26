@@ -398,6 +398,12 @@ msgstr ""
 "Server values restored after your review. Explicitly confirm the batch again "
 "if your entries are correct."
 
+#: static/inventory/editor.js:51
+msgid "%(count)s produit modifié — non enregistré"
+msgid_plural "%(count)s produits modifiés — non enregistrés"
+msgstr[0] "%(count)s product changed — not saved"
+msgstr[1] "%(count)s products changed — not saved"
+
 #: static/notifications/counter.js:7 static/requests/navigation.js:15
 msgid "Compteur indisponible"
 msgstr "Counter unavailable"
@@ -405,6 +411,12 @@ msgstr "Counter unavailable"
 #: static/notifications/counter.js:18
 msgid "Reconnectez-vous pour consulter les notifications"
 msgstr "Sign in again to view notifications"
+
+#: static/notifications/counter.js:9
+msgid "%(count)s notification non lue"
+msgid_plural "%(count)s notifications non lues"
+msgstr[0] "%(count)s unread notification"
+msgstr[1] "%(count)s unread notifications"
 
 #: static/notifications/push.js:11
 msgid ""
@@ -839,6 +851,12 @@ msgstr ""
 "Search unavailable. Your selection remains in memory; data may be out of "
 "date."
 
+#: static/requests/cart.js:15
+msgid "%(count)s référence sélectionnée"
+msgid_plural "%(count)s références sélectionnées"
+msgstr[0] "%(count)s product selected"
+msgstr[1] "%(count)s products selected"
+
 #: static/requests/delivery.js:18
 msgid "Remise non confirmée."
 msgstr "Delivery not confirmed."
@@ -875,6 +893,18 @@ msgstr "Stock will decrease only by the %(delivered)s units actually issued. The
 #: static/requests/delivery_error.js:4
 msgid "Signalement non confirmé."
 msgstr "Report not confirmed."
+
+#: static/requests/navigation.js:5
+msgid "%(count)s demande à traiter"
+msgid_plural "%(count)s demandes à traiter"
+msgstr[0] "%(count)s request to process"
+msgstr[1] "%(count)s requests to process"
+
+#: static/requests/navigation.js:6
+msgid "%(count)s besoin d’achat à traiter"
+msgid_plural "%(count)s besoins d’achat à traiter"
+msgstr[0] "%(count)s purchase need to review"
+msgstr[1] "%(count)s purchase needs to review"
 
 #: static/requests/operation.js:28
 msgid ""
@@ -986,6 +1016,12 @@ msgstr "No suggestions. You can submit the search instead."
 #: static/ui/search.js:34
 msgid "Sans photo"
 msgstr "No photo"
+
+#: static/ui/search.js:29
+msgid "%(count)s suggestion"
+msgid_plural "%(count)s suggestions"
+msgstr[0] "%(count)s suggestion"
+msgstr[1] "%(count)s suggestions"
 
 #: static/ui/shell.js:5
 msgid "Date indisponible"

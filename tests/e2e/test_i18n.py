@@ -85,7 +85,7 @@ class LanguageSelectionBrowserTests(AccountFixtures, StaticLiveServerTestCase):
             expect(page.locator("html")).to_have_attribute("dir", "ltr")
             expect(page.locator("#language-choice")).to_have_value("en")
             self.assertEqual(page.evaluate("typeof window.gettext"), "function")
-            self.assertEqual(page.evaluate("typeof window.ReserveI18n.plural"), "function")
+            self.assertEqual(page.evaluate("typeof window.ngettext"), "function")
 
             for code, direction, heading in [
                 ("fr", "ltr", "Se connecter"),

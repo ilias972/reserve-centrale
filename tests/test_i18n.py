@@ -149,6 +149,26 @@ class LanguageCatalogTests(SimpleTestCase):
         for language in ("en", "fr", "ar"):
             self.assertTrue((root / language / "LC_MESSAGES" / "djangojs.mo").is_file())
 
+    def test_javascript_plurals_are_in_the_catalogs(self):
+        import re
+        from gettext import GNUTranslations
+        from pathlib import Path
+
+        root = Path(settings.BASE_DIR)
+        plurals = {
+            messages
+            for path in (root / "static").rglob("*.js")
+            for messages in re.findall(
+                r'\bngettext\(\s*"([^"]+)",\s*"([^"]+)"', path.read_text(encoding="utf-8")
+            )
+        }
+        self.assertTrue(plurals)
+        with (root / "locale/ar/LC_MESSAGES/djangojs.mo").open("rb") as catalog:
+            arabic = GNUTranslations(catalog)
+        for singular, plural in plurals:
+            with self.subTest(message=singular):
+                self.assertNotEqual(arabic.ngettext(singular, plural, 2), plural)
+
     @override_settings(
         LANGUAGE_CODE="en",
         LANGUAGES=(("en", "English"), ("fr", "Français"), ("ar", "العربية")),

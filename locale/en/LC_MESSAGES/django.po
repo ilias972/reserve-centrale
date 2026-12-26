@@ -5479,6 +5479,26 @@ msgstr "File rejected. Choose a valid JPEG, PNG, or WebP image."
 msgid "Photographie trop volumineuse (5 Mio maximum par défaut)."
 msgstr "Image is too large (default maximum: 5 MiB)."
 
+#: apps/catalog/selectors.py:115
+msgid "Demande non autorisée ou plafond absent."
+msgstr "Requests are not allowed, or no limit is set."
+
+#: apps/catalog/selectors.py:117
+msgid "Stock en vérification."
+msgstr "Stock under review."
+
+#: apps/catalog/selectors.py:119
+msgid "Non inventorié — quantité inconnue."
+msgstr "Not counted yet — quantity unknown."
+
+#: apps/catalog/selectors.py:121
+msgid "Produit en attente d'activation."
+msgstr "Product awaiting activation."
+
+#: apps/catalog/selectors.py:123
+msgid "Indisponible actuellement."
+msgstr "Currently unavailable."
+
 #: apps/catalog/views.py:414
 msgid "%(unit)s (%(code)s): %(visibility)s, %(request)s, limit %(maximum)s"
 msgstr "%(unit)s (%(code)s): %(visibility)s, %(request)s, limit %(maximum)s"
@@ -5587,6 +5607,106 @@ msgstr "Permissions and limits"
 #: apps/catalog/views.py:473
 msgid "Supplier links"
 msgstr "Supplier links"
+
+#: apps/core/management/commands/seed_demo.py:36
+msgid "Demandeur A — démonstration"
+msgstr "Requester A — demo"
+
+#: apps/core/management/commands/seed_demo.py:37
+msgid "Demandeur B — démonstration"
+msgstr "Requester B — demo"
+
+#: apps/core/management/commands/seed_demo.py:38
+msgid "Préparateur — démonstration"
+msgstr "Stock preparer — demo"
+
+#: apps/core/management/commands/seed_demo.py:41
+msgid "Accueil"
+msgstr "Reception"
+
+#: apps/core/management/commands/seed_demo.py:42
+msgid "Atelier"
+msgstr "Workshop"
+
+#: apps/core/management/commands/seed_demo.py:43
+msgid "Salles de formation"
+msgstr "Training rooms"
+
+#: apps/core/management/commands/seed_demo.py:45
+msgid "Fournitures de bureau"
+msgstr "Office supplies"
+
+#: apps/core/management/commands/seed_demo.py:45
+msgid "Emballage"
+msgstr "Packaging"
+
+#: apps/core/management/commands/seed_demo.py:46
+msgid "Hygiène"
+msgstr "Hygiene"
+
+#: apps/core/management/commands/seed_demo.py:46
+msgid "Maintenance"
+msgstr "Maintenance"
+
+#: apps/core/management/commands/seed_demo.py:49
+msgid "Boîte de rangement"
+msgstr "Storage box"
+
+#: apps/core/management/commands/seed_demo.py:49
+msgid "boîtes"
+msgstr "boxes"
+
+#: apps/core/management/commands/seed_demo.py:50
+msgid "Rouleau d’étiquettes"
+msgstr "Label roll"
+
+#: apps/core/management/commands/seed_demo.py:50
+msgid "rouleaux"
+msgstr "rolls"
+
+#: apps/core/management/commands/seed_demo.py:51
+msgid "Marqueur effaçable"
+msgstr "Whiteboard marker"
+
+#: apps/core/management/commands/seed_demo.py:51
+msgid "pièces"
+msgstr "pieces"
+
+#: apps/core/management/commands/seed_demo.py:52
+msgid "Papier A4 (500 feuilles)"
+msgstr "A4 paper (500 sheets)"
+
+#: apps/core/management/commands/seed_demo.py:52
+msgid "ramettes"
+msgstr "reams"
+
+#: apps/core/management/commands/seed_demo.py:53
+msgid "Gants en nitrile (boîte de 100)"
+msgstr "Nitrile gloves (box of 100)"
+
+#: apps/core/management/commands/seed_demo.py:54
+msgid "Gel hydroalcoolique 500 ml"
+msgstr "Hand sanitiser, 500 ml"
+
+#: apps/core/management/commands/seed_demo.py:54
+msgid "flacons"
+msgstr "bottles"
+
+#: apps/core/management/commands/seed_demo.py:55
+msgid "Piles AA (lot de 10)"
+msgstr "AA batteries (pack of 10)"
+
+#: apps/core/management/commands/seed_demo.py:55
+msgid "lots"
+msgstr "packs"
+
+#: apps/core/management/commands/seed_demo.py:56
+msgid "Ruban adhésif d’emballage"
+msgstr "Packing tape"
+
+#: apps/core/management/commands/seed_demo.py:142
+msgid "Fournisseur Exemple"
+msgstr "Example Supplier"
 
 #: apps/core/upload_limits.py:30 apps/core/upload_limits.py:120
 #: apps/core/upload_limits.py:147
@@ -6250,6 +6370,18 @@ msgstr "Partially fulfilled and open requests"
 msgid "Closed requests"
 msgstr "Closed requests"
 
+#: apps/requests/services.py:103
+msgid "Produit non autorisé ou plafond absent."
+msgstr "Product not allowed, or no limit is set."
+
+#: apps/requests/services.py:120
+msgid "Produit indisponible ou en vérification."
+msgstr "Product unavailable or under review."
+
+#: apps/requests/services.py:122
+msgid "Quantité supérieure à la disponibilité ou au plafond."
+msgstr "Quantity above the available stock or the limit."
+
 #: apps/requests/states.py:9
 msgid "manque"
 msgstr "shortage"
@@ -6281,3 +6413,11 @@ msgstr "Closed"
 #: apps/requests/states.py:28
 msgid "décision Gestionnaire"
 msgstr "Manager decision"
+
+#: scripts/docker_demo.py:35
+msgid "Gestionnaire — démonstration"
+msgstr "Manager — demo"
+
+#: templates/assistant/catalog.html:1
+msgid "Votre demande est vide. Utilisez + sur un produit."
+msgstr "Your request is empty. Use + on a product."

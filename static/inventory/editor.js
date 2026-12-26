@@ -48,7 +48,7 @@
     const count=document.getElementById("stock-filter-count");if(count)count.textContent=String(drafts.size);
     const toolbar=document.querySelector(".stock-confirmation");if(toolbar)toolbar.hidden=!drafts.size && !invalid;
     if (config.can_edit) {
-      document.querySelector("#stock-modified-count").textContent = invalid ? gettext("Corrigez les quantités signalées avant confirmation") : drafts.size ? window.ReserveI18n.plural("%(count)s produit modifié — non enregistré","%(count)s produits modifiés — non enregistrés",drafts.size) : gettext("Aucune modification provisoire");
+      document.querySelector("#stock-modified-count").textContent = invalid ? gettext("Corrigez les quantités signalées avant confirmation") : drafts.size ? window.ReserveI18n.format(ngettext("%(count)s produit modifié — non enregistré","%(count)s produits modifiés — non enregistrés",drafts.size),{count:drafts.size}) : gettext("Aucune modification provisoire");
       const summary = document.querySelector("#stock-summary"); summary.replaceChildren();
       for (const draft of drafts.values()) summary.append(element("li", window.ReserveI18n.format(gettext("%(name)s : %(physical)s → %(target)s %(unit)s"),{name:draft.base.name,physical:draft.base.physical===null?gettext("Non inventorié"):draft.base.physical,target:draft.target,unit:draft.base.unit})));
     }

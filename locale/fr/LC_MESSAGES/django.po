@@ -5323,7 +5323,7 @@ msgstr "Tableau de bord"
 
 #: templates/reporting/dashboard.html:2
 msgid "Situation actuelle de la réserve · Prototype personnel"
-msgstr "Situation actuelle de la réserve · Prototype personnel"
+msgstr "Situation actuelle de la réserve"
 
 #: templates/reporting/dashboard.html:2 templates/ui/sidebar.html:22
 msgid "Analyses et exports"
@@ -5479,6 +5479,26 @@ msgstr "Fichier refusé. Choisissez une photographie JPEG, PNG ou WebP valide."
 msgid "Photographie trop volumineuse (5 Mio maximum par défaut)."
 msgstr "Photographie trop volumineuse (5 Mio maximum par défaut)."
 
+#: apps/catalog/selectors.py:115
+msgid "Demande non autorisée ou plafond absent."
+msgstr "Demande non autorisée ou plafond absent."
+
+#: apps/catalog/selectors.py:117
+msgid "Stock en vérification."
+msgstr "Stock en vérification."
+
+#: apps/catalog/selectors.py:119
+msgid "Non inventorié — quantité inconnue."
+msgstr "Non inventorié — quantité inconnue."
+
+#: apps/catalog/selectors.py:121
+msgid "Produit en attente d'activation."
+msgstr "Produit en attente d'activation."
+
+#: apps/catalog/selectors.py:123
+msgid "Indisponible actuellement."
+msgstr "Indisponible actuellement."
+
 #: apps/catalog/views.py:414
 msgid "%(unit)s (%(code)s): %(visibility)s, %(request)s, limit %(maximum)s"
 msgstr "%(unit)s (%(code)s) : %(visibility)s, %(request)s, plafond %(maximum)s"
@@ -5587,6 +5607,106 @@ msgstr "Autorisations et plafonds"
 #: apps/catalog/views.py:473
 msgid "Supplier links"
 msgstr "Fournisseurs associés"
+
+#: apps/core/management/commands/seed_demo.py:36
+msgid "Demandeur A — démonstration"
+msgstr "Demandeur A — démonstration"
+
+#: apps/core/management/commands/seed_demo.py:37
+msgid "Demandeur B — démonstration"
+msgstr "Demandeur B — démonstration"
+
+#: apps/core/management/commands/seed_demo.py:38
+msgid "Préparateur — démonstration"
+msgstr "Préparateur — démonstration"
+
+#: apps/core/management/commands/seed_demo.py:41
+msgid "Accueil"
+msgstr "Accueil"
+
+#: apps/core/management/commands/seed_demo.py:42
+msgid "Atelier"
+msgstr "Atelier"
+
+#: apps/core/management/commands/seed_demo.py:43
+msgid "Salles de formation"
+msgstr "Salles de formation"
+
+#: apps/core/management/commands/seed_demo.py:45
+msgid "Fournitures de bureau"
+msgstr "Fournitures de bureau"
+
+#: apps/core/management/commands/seed_demo.py:45
+msgid "Emballage"
+msgstr "Emballage"
+
+#: apps/core/management/commands/seed_demo.py:46
+msgid "Hygiène"
+msgstr "Hygiène"
+
+#: apps/core/management/commands/seed_demo.py:46
+msgid "Maintenance"
+msgstr "Maintenance"
+
+#: apps/core/management/commands/seed_demo.py:49
+msgid "Boîte de rangement"
+msgstr "Boîte de rangement"
+
+#: apps/core/management/commands/seed_demo.py:49
+msgid "boîtes"
+msgstr "boîtes"
+
+#: apps/core/management/commands/seed_demo.py:50
+msgid "Rouleau d’étiquettes"
+msgstr "Rouleau d’étiquettes"
+
+#: apps/core/management/commands/seed_demo.py:50
+msgid "rouleaux"
+msgstr "rouleaux"
+
+#: apps/core/management/commands/seed_demo.py:51
+msgid "Marqueur effaçable"
+msgstr "Marqueur effaçable"
+
+#: apps/core/management/commands/seed_demo.py:51
+msgid "pièces"
+msgstr "pièces"
+
+#: apps/core/management/commands/seed_demo.py:52
+msgid "Papier A4 (500 feuilles)"
+msgstr "Papier A4 (500 feuilles)"
+
+#: apps/core/management/commands/seed_demo.py:52
+msgid "ramettes"
+msgstr "ramettes"
+
+#: apps/core/management/commands/seed_demo.py:53
+msgid "Gants en nitrile (boîte de 100)"
+msgstr "Gants en nitrile (boîte de 100)"
+
+#: apps/core/management/commands/seed_demo.py:54
+msgid "Gel hydroalcoolique 500 ml"
+msgstr "Gel hydroalcoolique 500 ml"
+
+#: apps/core/management/commands/seed_demo.py:54
+msgid "flacons"
+msgstr "flacons"
+
+#: apps/core/management/commands/seed_demo.py:55
+msgid "Piles AA (lot de 10)"
+msgstr "Piles AA (lot de 10)"
+
+#: apps/core/management/commands/seed_demo.py:55
+msgid "lots"
+msgstr "lots"
+
+#: apps/core/management/commands/seed_demo.py:56
+msgid "Ruban adhésif d’emballage"
+msgstr "Ruban adhésif d’emballage"
+
+#: apps/core/management/commands/seed_demo.py:142
+msgid "Fournisseur Exemple"
+msgstr "Fournisseur Exemple"
 
 #: apps/core/upload_limits.py:30 apps/core/upload_limits.py:120
 #: apps/core/upload_limits.py:147
@@ -6250,6 +6370,18 @@ msgstr "Demandes partiellement remises et ouvertes"
 msgid "Closed requests"
 msgstr "Demandes closes"
 
+#: apps/requests/services.py:103
+msgid "Produit non autorisé ou plafond absent."
+msgstr "Produit non autorisé ou plafond absent."
+
+#: apps/requests/services.py:120
+msgid "Produit indisponible ou en vérification."
+msgstr "Produit indisponible ou en vérification."
+
+#: apps/requests/services.py:122
+msgid "Quantité supérieure à la disponibilité ou au plafond."
+msgstr "Quantité supérieure à la disponibilité ou au plafond."
+
 #: apps/requests/states.py:9
 msgid "manque"
 msgstr "manque"
@@ -6281,3 +6413,11 @@ msgstr "Clôturée"
 #: apps/requests/states.py:28
 msgid "décision Gestionnaire"
 msgstr "décision Gestionnaire"
+
+#: scripts/docker_demo.py:35
+msgid "Gestionnaire — démonstration"
+msgstr "Gestionnaire — démonstration"
+
+#: templates/assistant/catalog.html:1
+msgid "Votre demande est vide. Utilisez + sur un produit."
+msgstr "Votre demande est vide. Utilisez + sur un produit."

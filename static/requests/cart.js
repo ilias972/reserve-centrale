@@ -12,7 +12,7 @@
   function locked() { return operation && (operation.pending || operation.busy); }
   function actions() {
     const invalid = Boolean(document.querySelector(".request-counter input:invalid")) || [...selected.values()].some(item=>item.quantity < 1 || item.quantity > (known.get(item.row.product_id)?.maximum_allowed || 0));
-    document.querySelector("#cart-count").textContent=selected.size ? window.ReserveI18n.plural("%(count)s référence sélectionnée","%(count)s références sélectionnées",selected.size) : gettext("Aucun produit sélectionné");
+    document.querySelector("#cart-count").textContent=selected.size ? window.ReserveI18n.format(ngettext("%(count)s référence sélectionnée","%(count)s références sélectionnées",selected.size),{count:selected.size}) : gettext("Aucun produit sélectionné");
     document.querySelector("#cart-review").disabled=!selected.size || invalid || Boolean(locked());
     document.querySelector("#cart-clear").disabled=!selected.size || Boolean(locked());
     document.querySelector("#request-send").disabled=!selected.size || invalid || Boolean(locked()) || !navigator.onLine;

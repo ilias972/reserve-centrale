@@ -112,15 +112,15 @@ def product_data(product, actor=None):
             ""
             if result["demandable"]
             else (
-                "Demande non autorisée ou plafond absent."
+                gettext("Demande non autorisée ou plafond absent.")
                 if not result["permission_allows_request"]
-                else "Stock en vérification."
+                else gettext("Stock en vérification.")
                 if held
-                else "Non inventorié — quantité inconnue."
+                else gettext("Non inventorié — quantité inconnue.")
                 if not product.counted_at
-                else "Produit en attente d'activation."
+                else gettext("Produit en attente d'activation.")
                 if product.status != "ACTIVE"
-                else "Indisponible actuellement."
+                else gettext("Indisponible actuellement.")
             )
         )
     return result

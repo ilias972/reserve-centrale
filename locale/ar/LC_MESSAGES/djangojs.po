@@ -394,6 +394,16 @@ msgstr ""
 "تم استرجاع قيم الخادم بعد مراجعتك. أكّد الدفعة صراحةً مرة أخرى إذا كانت "
 "مدخلاتك صحيحة."
 
+#: static/inventory/editor.js:51
+msgid "%(count)s produit modifié — non enregistré"
+msgid_plural "%(count)s produits modifiés — non enregistrés"
+msgstr[0] "%(count)s منتج معدّل — غير محفوظ"
+msgstr[1] "%(count)s منتج معدّل — غير محفوظ"
+msgstr[2] "%(count)s منتجان معدّلان — غير محفوظين"
+msgstr[3] "%(count)s منتجات معدّلة — غير محفوظة"
+msgstr[4] "%(count)s منتجاً معدّلاً — غير محفوظ"
+msgstr[5] "%(count)s منتج معدّل — غير محفوظ"
+
 #: static/notifications/counter.js:7 static/requests/navigation.js:15
 msgid "Compteur indisponible"
 msgstr "العداد غير متاح"
@@ -401,6 +411,16 @@ msgstr "العداد غير متاح"
 #: static/notifications/counter.js:18
 msgid "Reconnectez-vous pour consulter les notifications"
 msgstr "سجّل الدخول مجددًا لعرض الإشعارات"
+
+#: static/notifications/counter.js:9
+msgid "%(count)s notification non lue"
+msgid_plural "%(count)s notifications non lues"
+msgstr[0] "%(count)s إشعار غير مقروء"
+msgstr[1] "%(count)s إشعار غير مقروء"
+msgstr[2] "%(count)s إشعاران غير مقروءين"
+msgstr[3] "%(count)s إشعارات غير مقروءة"
+msgstr[4] "%(count)s إشعاراً غير مقروء"
+msgstr[5] "%(count)s إشعار غير مقروء"
 
 #: static/notifications/push.js:11
 msgid ""
@@ -826,6 +846,16 @@ msgid ""
 msgstr ""
 "البحث غير متاح. لا يزال اختيارك محفوظًا في الذاكرة؛ قد تكون البيانات قديمة."
 
+#: static/requests/cart.js:15
+msgid "%(count)s référence sélectionnée"
+msgid_plural "%(count)s références sélectionnées"
+msgstr[0] "تم اختيار %(count)s منتج"
+msgstr[1] "تم اختيار %(count)s منتج"
+msgstr[2] "تم اختيار %(count)s منتجين"
+msgstr[3] "تم اختيار %(count)s منتجات"
+msgstr[4] "تم اختيار %(count)s منتجاً"
+msgstr[5] "تم اختيار %(count)s منتج"
+
 #: static/requests/delivery.js:18
 msgid "Remise non confirmée."
 msgstr "لم يتم تأكيد التسليم."
@@ -860,6 +890,26 @@ msgstr "سينخفض المخزون بمقدار %(delivered)s وحدة تم ت�
 #: static/requests/delivery_error.js:4
 msgid "Signalement non confirmé."
 msgstr "لم يتم تأكيد البلاغ."
+
+#: static/requests/navigation.js:5
+msgid "%(count)s demande à traiter"
+msgid_plural "%(count)s demandes à traiter"
+msgstr[0] "%(count)s طلب قيد المعالجة"
+msgstr[1] "%(count)s طلب قيد المعالجة"
+msgstr[2] "%(count)s طلبان قيد المعالجة"
+msgstr[3] "%(count)s طلبات قيد المعالجة"
+msgstr[4] "%(count)s طلباً قيد المعالجة"
+msgstr[5] "%(count)s طلب قيد المعالجة"
+
+#: static/requests/navigation.js:6
+msgid "%(count)s besoin d’achat à traiter"
+msgid_plural "%(count)s besoins d’achat à traiter"
+msgstr[0] "%(count)s احتياج شراء للمراجعة"
+msgstr[1] "%(count)s احتياج شراء للمراجعة"
+msgstr[2] "%(count)s احتياجا شراء للمراجعة"
+msgstr[3] "%(count)s احتياجات شراء للمراجعة"
+msgstr[4] "%(count)s احتياج شراء للمراجعة"
+msgstr[5] "%(count)s احتياج شراء للمراجعة"
 
 #: static/requests/operation.js:28
 msgid ""
@@ -969,6 +1019,16 @@ msgstr "لا توجد اقتراحات. يمكنك تنفيذ البحث مبا�
 #: static/ui/search.js:34
 msgid "Sans photo"
 msgstr "بلا صورة"
+
+#: static/ui/search.js:29
+msgid "%(count)s suggestion"
+msgid_plural "%(count)s suggestions"
+msgstr[0] "%(count)s اقتراح"
+msgstr[1] "%(count)s اقتراح"
+msgstr[2] "%(count)s اقتراحان"
+msgstr[3] "%(count)s اقتراحات"
+msgstr[4] "%(count)s اقتراحاً"
+msgstr[5] "%(count)s اقتراح"
 
 #: static/ui/shell.js:5
 msgid "Date indisponible"

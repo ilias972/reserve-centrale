@@ -407,6 +407,12 @@ msgstr ""
 "Valeurs serveur reprises après votre contrôle. Reconfirmez explicitement le "
 "lot si la saisie est correcte."
 
+#: static/inventory/editor.js:51
+msgid "%(count)s produit modifié — non enregistré"
+msgid_plural "%(count)s produits modifiés — non enregistrés"
+msgstr[0] "%(count)s produit modifié — non enregistré"
+msgstr[1] "%(count)s produits modifiés — non enregistrés"
+
 #: static/notifications/counter.js:7 static/requests/navigation.js:15
 msgid "Compteur indisponible"
 msgstr "Compteur indisponible"
@@ -414,6 +420,12 @@ msgstr "Compteur indisponible"
 #: static/notifications/counter.js:18
 msgid "Reconnectez-vous pour consulter les notifications"
 msgstr "Reconnectez-vous pour consulter les notifications"
+
+#: static/notifications/counter.js:9
+msgid "%(count)s notification non lue"
+msgid_plural "%(count)s notifications non lues"
+msgstr[0] "%(count)s notification non lue"
+msgstr[1] "%(count)s notifications non lues"
 
 #: static/notifications/push.js:11
 msgid ""
@@ -856,6 +868,12 @@ msgstr ""
 "Recherche indisponible. Sélection conservée en mémoire ; données "
 "potentiellement non actualisées."
 
+#: static/requests/cart.js:15
+msgid "%(count)s référence sélectionnée"
+msgid_plural "%(count)s références sélectionnées"
+msgstr[0] "%(count)s référence sélectionnée"
+msgstr[1] "%(count)s références sélectionnées"
+
 #: static/requests/delivery.js:18
 msgid "Remise non confirmée."
 msgstr "Remise non confirmée."
@@ -892,6 +910,18 @@ msgstr "Le stock en réserve diminuera seulement des %(delivered)s unités réel
 #: static/requests/delivery_error.js:4
 msgid "Signalement non confirmé."
 msgstr "Signalement non confirmé."
+
+#: static/requests/navigation.js:5
+msgid "%(count)s demande à traiter"
+msgid_plural "%(count)s demandes à traiter"
+msgstr[0] "%(count)s demande à traiter"
+msgstr[1] "%(count)s demandes à traiter"
+
+#: static/requests/navigation.js:6
+msgid "%(count)s besoin d’achat à traiter"
+msgid_plural "%(count)s besoins d’achat à traiter"
+msgstr[0] "%(count)s besoin d’achat à traiter"
+msgstr[1] "%(count)s besoins d’achat à traiter"
 
 #: static/requests/operation.js:28
 msgid ""
@@ -1004,6 +1034,12 @@ msgstr "Aucune suggestion. Vous pouvez lancer la recherche."
 #: static/ui/search.js:34
 msgid "Sans photo"
 msgstr "Sans photo"
+
+#: static/ui/search.js:29
+msgid "%(count)s suggestion"
+msgid_plural "%(count)s suggestions"
+msgstr[0] "%(count)s suggestion"
+msgstr[1] "%(count)s suggestions"
 
 #: static/ui/shell.js:5
 msgid "Date indisponible"

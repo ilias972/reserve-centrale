@@ -10,7 +10,4 @@ window.ReserveI18n = Object.freeze({
   format(message, values = {}) {
     return window.interpolate(message, values, true);
   },
-  plural(singular, plural, count, values = {}) {
-    return window.interpolate(window.ngettext(singular, plural, count), { ...values, count }, true);
-  },
 });

@@ -292,3 +292,52 @@ jobs:
       - name: Stop the demo
         if: always()
         run: docker compose down
+
+  self-hosted:
+    name: Self-hosted installation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: deploy
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install the application and create the manager
+        run: |
+          ./setup.sh localhost Europe/Paris
+          docker compose up --detach --build
+          docker compose run --rm -T tools bootstrap_admin \
+            --username manager --display-name "Stock manager" --confirm > /dev/null
+
+      - name: Open the site over HTTPS
+        run: |
+          docker compose cp proxy:/data/caddy/pki/authorities/local/root.crt "$RUNNER_TEMP/root.crt"
+          for page in connexion static/ui/app.css; do
+            curl --fail --silent --show-error --retry 5 --retry-connrefused \
+              --cacert "$RUNNER_TEMP/root.crt" --output /dev/null "https://localhost/$page"
+          done
+
+      - name: Back up, delete everything, install again and restore
+        run: |
+          ./backup.sh
+          docker compose down --volumes
+          docker compose up --detach
+          echo yes | ./restore.sh backups/*
+          if docker compose run --rm -T tools bootstrap_admin \
+            --username other --display-name "Other" --confirm 2> "$RUNNER_TEMP/refusal"; then
+            echo "The manager account was not restored." >&2
+            exit 1
+          fi
+          grep "A manager account already exists" "$RUNNER_TEMP/refusal"
+
+      - name: Show the logs
+        if: failure()
+        run: docker compose logs
+
+      - name: Remove the installation
+        if: always()
+        run: docker compose down --volumes

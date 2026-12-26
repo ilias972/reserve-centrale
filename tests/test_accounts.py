@@ -869,9 +869,7 @@ class BootstrapTests(TransactionTestCase):
         )
         user = User.objects.get(username="premiere-fictive")
         temporary = next(
-            line
-            for line in output.getvalue().splitlines()
-            if line.startswith("Mot de passe temporaire")
+            line for line in output.getvalue().splitlines() if line.startswith("Temporary password")
         ).rsplit(": ", 1)[1]
         self.assertTrue(user.must_change_password)
         self.assertTrue(user.check_password(temporary))
@@ -882,6 +880,32 @@ class BootstrapTests(TransactionTestCase):
         )
         with self.assertRaises(BusinessError):
             bootstrap_admin(username="seconde-fictive", display_name="Seconde fictive")
+
+    def test_manager_account_can_be_replaced_from_the_command_line(self):
+        from io import StringIO
+
+        from django.core.management import call_command
+        from django.core.management.base import CommandError
+
+        def bootstrap(username, *options):
+            call_command(
+                "bootstrap_admin",
+                f"--username={username}",
+                "--display-name=Gestionnaire fictif",
+                "--confirm",
+                *options,
+                stdout=StringIO(),
+            )
+
+        AccountGuard.objects.get_or_create(pk=1)
+        bootstrap("ancien-fictif")
+        with self.assertRaisesMessage(CommandError, "add --replace with its username"):
+            bootstrap("nouveau-fictif")
+        with self.assertRaisesMessage(CommandError, "No active manager account"):
+            bootstrap("nouveau-fictif", "--replace=inconnu", "--reason=Mot de passe perdu")
+        bootstrap("nouveau-fictif", "--replace=ancien-fictif", "--reason=Mot de passe perdu")
+        active = User.objects.filter(role="ADMIN", is_active=True)
+        self.assertEqual([user.username for user in active], ["nouveau-fictif"])
 
     def test_runtime_cannot_invoke_the_bootstrap_command(self):
         from io import StringIO

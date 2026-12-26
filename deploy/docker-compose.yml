@@ -1,0 +1,180 @@
+# Lasting installation for one organisation. Guide: docs/SELF_HOSTING.md
+name: reserve-centrale
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+x-app: &app
+  image: reserve-centrale
+  init: true
+  logging: *logging
+  volumes:
+    - database-socket:/var/run/postgresql
+    - photos:/data/photos
+
+# The website and the background task can read and write data, but not change the database structure.
+x-runtime: &runtime
+  DJANGO_SETTINGS_MODULE: config.settings.production
+  DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY:?Run ./setup.sh first}"
+  DJANGO_ALLOWED_HOSTS: "${SITE_HOST:?Run ./setup.sh first}"
+  BEHIND_REVERSE_PROXY: "1"
+  OPERATION_GENERATION: "${OPERATION_GENERATION:?Run ./setup.sh first}"
+  TIME_ZONE: "${TIME_ZONE:?Run ./setup.sh first}"
+  DATABASE_HOST: /var/run/postgresql
+  DATABASE_PORT: "5432"
+  DATABASE_NAME: reserve_centrale
+  RUNTIME_DATABASE_USER: stock_app_runtime
+  RUNTIME_DATABASE_PASSWORD: "${RUNTIME_DATABASE_PASSWORD:?Run ./setup.sh first}"
+  PRIVATE_PHOTO_ROOT: /data/photos
+
+# Only for maintenance commands.
+x-owner: &owner
+  <<: *runtime
+  DJANGO_SETTINGS_MODULE: config.settings.migration
+  DATABASE_USER: stock_app_owner
+  DATABASE_PASSWORD: "${OWNER_DATABASE_PASSWORD:?Run ./setup.sh first}"
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    logging: *logging
+    # No network: the other services use the Unix socket in a shared volume.
+    network_mode: none
+    command: ["postgres", "-c", "listen_addresses="]
+    environment:
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Run ./setup.sh first}"
+      POSTGRES_INITDB_ARGS: --auth-local=scram-sha-256 --auth-host=scram-sha-256
+      OWNER_DATABASE_PASSWORD: "${OWNER_DATABASE_PASSWORD}"
+      RUNTIME_DATABASE_PASSWORD: "${RUNTIME_DATABASE_PASSWORD}"
+    volumes:
+      - database:/var/lib/postgresql/data
+      - database-socket:/var/run/postgresql
+    configs:
+      - source: first-start
+        target: /docker-entrypoint-initdb.d/first-start.sql
+    healthcheck:
+      # Process 1 is the real server, not the temporary one that prepares an empty database.
+      test: ["CMD-SHELL", "head -n 1 \"$$PGDATA/postmaster.pid\" | grep -qx 1 && pg_isready --quiet --username postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  # Runs at every start, then stops: database updates, permissions and style files.
+  prepare:
+    <<: *app
+    build: ..
+    network_mode: none
+    environment: *owner
+    volumes:
+      - database-socket:/var/run/postgresql
+      - static:/app/.local/static
+    command:
+      - sh
+      - -ec
+      - |
+        python manage.py migrate --noinput
+        python manage.py grant_runtime
+        python manage.py initialize_notifications
+        python manage.py collectstatic --noinput
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    <<: *app
+    pull_policy: never
+    restart: unless-stopped
+    environment: *runtime
+    command:
+      - gunicorn
+      - config.wsgi
+      - --bind=0.0.0.0:8000
+      - --workers=2
+      - --threads=4
+      - --timeout=60
+      - --worker-tmp-dir=/dev/shm
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import os, urllib.request as r
+          headers = {"Host": os.environ["DJANGO_ALLOWED_HOSTS"], "X-Forwarded-Proto": "https"}
+          r.urlopen(r.Request("http://127.0.0.1:8000/health/ready", headers=headers), timeout=5)
+      interval: 10s
+      timeout: 10s
+      retries: 12
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+
+  # Turns stock events into in-app notifications.
+  worker:
+    <<: *app
+    pull_policy: never
+    restart: unless-stopped
+    network_mode: none
+    environment: *runtime
+    command: ["python", "manage.py", "run_outbox"]
+    depends_on:
+      prepare:
+        condition: service_completed_successfully
+
+  # The only service open to the network. It gets and renews the HTTPS certificate.
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      SITE_HOST: "${SITE_HOST}"
+      SITE_SCHEME: "${SITE_SCHEME:-https}"
+      TRUSTED_PROXIES: "${TRUSTED_PROXIES:-127.0.0.1/32}"
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - static:/srv/static:ro
+      - certificates:/data
+    depends_on:
+      web:
+        condition: service_healthy
+
+  # Maintenance commands: docker compose run --rm tools <command>
+  tools:
+    <<: *app
+    pull_policy: never
+    profiles: ["tools"]
+    network_mode: none
+    environment: *owner
+    entrypoint: ["python", "manage.py"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+configs:
+  # Runs once, when PostgreSQL creates an empty data folder. Same roles as docs/INSTALLATION.md.
+  first-start:
+    content: |
+      \getenv owner_password OWNER_DATABASE_PASSWORD
+      \getenv runtime_password RUNTIME_DATABASE_PASSWORD
+      CREATE ROLE stock_app_owner LOGIN PASSWORD :'owner_password';
+      CREATE ROLE stock_app_runtime LOGIN PASSWORD :'runtime_password';
+      CREATE DATABASE reserve_centrale OWNER stock_app_owner;
+      \connect reserve_centrale
+      REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+      GRANT USAGE, CREATE ON SCHEMA public TO stock_app_owner;
+      GRANT USAGE ON SCHEMA public TO stock_app_runtime;
+
+volumes:
+  database:
+  database-socket:
+  photos:
+  static:
+  certificates:

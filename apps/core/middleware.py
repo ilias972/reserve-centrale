@@ -14,6 +14,22 @@ from .errors import BusinessError
 logger = logging.getLogger("reserve")
 
 
+class ProxyClientAddressMiddleware:
+    """Give the sign-in limits the visitor's address instead of the reverse proxy's.
+
+    Without it, a few wrong passwords from one person would block everyone.
+    """
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        address = request.META.get("HTTP_X_REAL_IP", "").strip()
+        if address:
+            request.META["REMOTE_ADDR"] = address
+        return self.get_response(request)
+
+
 class ApiErrorsMiddleware(MiddlewareMixin):
     def process_request(self, request):
         request.correlation_id = uuid4()

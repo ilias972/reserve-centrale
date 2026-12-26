@@ -3,7 +3,7 @@ name = "reserve-centrale"
 version = "0.2.0"
 description = "Application de gestion de stocks internes pour une organisation"
 requires-python = ">=3.13,<3.14"
-dependencies = ["Django>=5.2.18,<5.3", "psycopg[binary]>=3.3.6,<4", "argon2-cffi==25.1.0", "Pillow==13.0.0", "pywebpush==2.5.0"]
+dependencies = ["Django>=5.2.18,<5.3", "psycopg[binary]>=3.3.6,<4", "argon2-cffi==25.1.0", "Pillow==13.0.0", "pywebpush==2.5.0", "gunicorn==27.0.1"]
 
 [tool.ruff]
 target-version = "py313"

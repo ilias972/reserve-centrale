@@ -32,6 +32,11 @@ def required(name):
     return value
 
 
+def is_local_database(host):
+    """True when the connection cannot leave this machine: loopback address or Unix socket."""
+    return host in {"127.0.0.1", "localhost", "::1"} or host.startswith("/")
+
+
 def database(role="runtime", sslmode="disable"):
     prefix = "RUNTIME_" if role == "runtime" else ""
     if role not in {"runtime", "migration"}:

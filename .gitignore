@@ -11,6 +11,7 @@ __pycache__/
 htmlcov/
 reports/
 docs/recette/
+deploy/backups/
 *.log
 *.dump
 *.sql

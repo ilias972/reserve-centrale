@@ -77,7 +77,7 @@ def credential_values(identifier, password):
 
 
 def throttle_keys(request, identifier):
-    # Pas de confiance X-Forwarded-For sans proxy institutionnel validé.
+    # REMOTE_ADDR n'est remplacé que derrière le proxy déclaré : ProxyClientAddressMiddleware.
     return sorted(
         salted_hmac("reserve.login", value).hexdigest()
         for value in ["id:" + identifier, "ip:" + request.META.get("REMOTE_ADDR", "unknown")]

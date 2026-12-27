@@ -2,7 +2,6 @@
 
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta
-from zoneinfo import ZoneInfo
 
 from django.conf import settings
 from django.utils import timezone
@@ -10,8 +9,6 @@ from django.utils.translation import gettext
 
 from apps.core.errors import BusinessError
 from apps.core.payloads import parse_uuid
-
-PARIS = ZoneInfo("Europe/Paris")
 
 
 def limit(name, default):
@@ -40,11 +37,11 @@ class Filters:
 
     @property
     def lower(self):
-        return datetime.combine(self.start, time.min, PARIS)
+        return datetime.combine(self.start, time.min, timezone.get_default_timezone())
 
     @property
     def upper(self):
-        return datetime.combine(self.end, time.min, PARIS)
+        return datetime.combine(self.end, time.min, timezone.get_default_timezone())
 
     def public(self):
         return {k: str(v) for k, v in vars(self).items() if k != "page" and v != ""}
@@ -56,7 +53,7 @@ def parse(params):
         len(params.getlist(k)) != 1 for k in params if hasattr(params, "getlist")
     ):
         raise BusinessError("INVALID_INPUT", gettext("Filtres inconnus ou répétés."), status=400)
-    today = timezone.localdate(timezone=PARIS)
+    today = timezone.localdate()
     try:
         start = date.fromisoformat(params.get("start") or today.replace(day=1).isoformat())
         end = date.fromisoformat(params.get("end") or (today + timedelta(days=1)).isoformat())

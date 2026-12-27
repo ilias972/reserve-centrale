@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
@@ -290,6 +290,13 @@ class LocalizedDateDisplayTests(SimpleTestCase):
             with self.subTest(language=language), translation.override(language):
                 self.assertEqual(ui_date(value), date_text)
                 self.assertEqual(ui_datetime(value), datetime_text)
+
+    @override_settings(TIME_ZONE="America/New_York")
+    def test_dates_follow_the_time_zone_of_the_installation(self):
+        with translation.override("en"):
+            value = datetime(2026, 11, 9, 1, 5, tzinfo=UTC)
+            self.assertEqual(ui_datetime(value), "Nov. 8, 2026, 8:05 p.m.")
+            self.assertEqual(ui_date(value), "Nov. 8, 2026")
 
     def test_unavailable_date_message_is_translated(self):
         expected = {

@@ -1,5 +1,7 @@
 # Local installation
 
+This page is for people who work on the code. To run the application for an organisation, follow [Install it on your own server](SELF_HOSTING.md).
+
 This guide creates a development instance for one organisation. It uses a local PostgreSQL database and Django’s development server. Do not expose that server to a network or use it for production.
 
 ## Prerequisites
@@ -117,4 +119,4 @@ Tests disable external transports, capture email locally and simulate push deliv
 - Apply migrations with `make migrate`.
 - Check invariants with `.venv/bin/python manage.py check_consistency --settings=config.settings.migration`.
 
-A real deployment requires separate decisions and work for TLS, secrets, off-host backups, monitoring, upload limits, retention, and network access. This document is a local development guide, not a production deployment procedure.
+This document is a local development guide, not a deployment procedure. See [Install it on your own server](SELF_HOSTING.md).

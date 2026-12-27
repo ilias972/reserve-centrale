@@ -28,6 +28,10 @@ The interface uses Django’s native translation catalogs. English (`en`) is the
 - Idempotency, locking, permissions, and transactions remain in the server-side workflow.
 - Reading a notification does not resolve its linked case.
 
+## Self-hosted installation
+
+`deploy/` runs one instance on one server. PostgreSQL has no network access and is reached through a Unix socket. The website and the background task use a restricted database role that cannot change the structure or delete history; only the `prepare` and `tools` services use the owner role. Caddy is the only service open to the network. It provides HTTPS and passes each visitor's address to the sign-in limits.
+
 ## Fictitious data
 
 `seed_demo` is an optional development command. It checks the target database name, local owner role, debug mode, explicit confirmation, and disabled external transports. It refuses non-empty databases and uses the existing business services to create traceable demo operations.

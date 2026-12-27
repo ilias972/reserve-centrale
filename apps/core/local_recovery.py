@@ -269,7 +269,7 @@ def backup(destination, key_file):
                 "release_sha256": release_signature(),
                 "postgres_major": int(version) // 10000,
                 "django": django.get_version(),
-                "timezone": "Europe/Paris",
+                "timezone": settings.TIME_ZONE,
                 "migrations": migrations(),
                 "tables": tables,
                 "files": {"database.dump": sha(dump)},

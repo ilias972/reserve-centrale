@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.3.0 — not released yet (experimental)
+
+Install the application for real, on your own server.
+
+### Added
+
+- Self-hosted installation in `deploy/`: Docker Compose with automatic HTTPS, data that stays, and a restricted database account for the website. See [Install it on your own server](docs/SELF_HOSTING.md).
+- `backup.sh` and `restore.sh` for that installation. A restore checks the backup first and keeps the previous database.
+- `TIME_ZONE` setting. Dates, reports and exports were always in Paris time; that remains the default.
+- A CI check that installs the application with the official images, backs it up and restores it.
+
+### Changed
+
+- `bootstrap_admin` accepts `--confirm`, prints its messages in English, and `--replace` takes the username of the old manager account instead of its identifier.
+
+### Upgrading from v0.2.0
+
+- There is one database migration and one new dependency, Gunicorn.
+
 ## v0.2.0 — 2026-12-26 (experimental)
 
 Try the application on your own computer with one command.

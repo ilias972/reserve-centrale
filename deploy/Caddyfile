@@ -1,0 +1,25 @@
+{
+	# Lets browsers open an address such as https://192.168.1.20.
+	default_sni {$SITE_HOST}
+	servers {
+		trusted_proxies static {$TRUSTED_PROXIES}
+		trusted_proxies_strict
+	}
+}
+
+{$SITE_SCHEME}://{$SITE_HOST} {
+	encode
+
+	handle_path /static/* {
+		root /srv/static
+		# File names do not change between versions, so browsers must check for updates.
+		header Cache-Control no-cache
+		file_server
+	}
+
+	handle {
+		reverse_proxy web:8000 {
+			header_up X-Real-IP {client_ip}
+		}
+	}
+}

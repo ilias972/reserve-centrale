@@ -1,6 +1,7 @@
 import time
 from contextlib import contextmanager
 
+from django.conf import settings
 from django.db import OperationalError, connection, transaction
 from django.utils.translation import gettext
 
@@ -31,7 +32,7 @@ def snapshot():
                 c.execute("SELECT set_config('work_mem', '4MB', true)")
                 c.execute("SELECT transaction_timestamp(), txid_current_snapshot()::text")
                 extracted, version = c.fetchone()
-            yield {"extracted": extracted, "snapshot": version, "timezone": "Europe/Paris"}
+            yield {"extracted": extracted, "snapshot": version, "timezone": settings.TIME_ZONE}
     except OperationalError as exc:
         if getattr(exc.__cause__, "sqlstate", None) == "57014":
             raise refused(

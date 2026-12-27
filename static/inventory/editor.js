@@ -174,7 +174,7 @@
     if (body.result === "CONFIRMED") {
       window.ReserveLive?.notify();
       drafts.clear(); conflicts.hidden = true; reviewRows = null;
-      notice(window.ReserveI18n.format(gettext("Lot enregistré une seule fois. Opération %(operation)s, %(confirmed_at)s."),{operation:body.operation_id,confirmed_at:new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Paris"}).format(new Date(body.resource.confirmed_at))}));
+      notice(window.ReserveI18n.format(gettext("Lot enregistré une seule fois. Opération %(operation)s, %(confirmed_at)s."),{operation:body.operation_id,confirmed_at:new Intl.DateTimeFormat(document.documentElement.lang,{dateStyle:"short",timeStyle:"short",timeZone:document.body.dataset.timeZone}).format(new Date(body.resource.confirmed_at))}));
     } else {
       notice(body.error?.message || gettext("Aucune mise à jour confirmée."), true, body.case_url);
       if (body.error?.current) showConflict(body.error.current);

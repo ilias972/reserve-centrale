@@ -56,7 +56,7 @@
       input.setAttribute("aria-label",window.ReserveI18n.format(gettext("Quantité demandée — %(name)s"),{name:row.name}));input.dataset.unavailable=String(!row.demandable && !item);
       input.addEventListener("input",()=>{
         const valid=/^\d+$/.test(input.value) && Number.isSafeInteger(Number(input.value)) && Number(input.value)<=1000000000;
-        input.setCustomValidity(valid ? "" : "Saisissez un entier positif ou nul.");
+        input.setCustomValidity(valid ? "" : gettext("Saisissez un entier positif ou nul."));
         if(!valid){review.hidden=true;document.querySelector("#cart-review").disabled=true;return;}
         const value=Number(input.value);plus.dataset.unavailable=String(!row.demandable || value>=row.maximum_allowed);minus.dataset.unavailable=String(value===0);choose(row,value,false);
       });

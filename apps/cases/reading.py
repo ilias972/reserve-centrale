@@ -2,6 +2,7 @@ from django.utils.translation import gettext
 
 from apps.core.errors import BusinessError
 
+from .messages import displayed
 from .models import Case
 
 
@@ -39,7 +40,7 @@ def data(case):
         "reference": case.reference,
         "type": case.kind,
         "primary_category": category,
-        "primary_category_label": CATEGORIES[category],
+        "primary_category_label": gettext(CATEGORIES[category]),
         "status": case.status,
         "version": case.version,
         "reporter": case.origin_operation.actor.display_name,
@@ -54,7 +55,9 @@ def data(case):
                 "status": e.status,
                 "at": e.operation.confirmed_at.isoformat(),
                 "actor": e.operation.actor.display_name,
-                "details": e.details,
+                "details": {**e.details, "message": displayed(e.details["message"])}
+                if "message" in e.details
+                else e.details,
             }
             for e in case.events.select_related("operation__actor").order_by("revision")
         ],

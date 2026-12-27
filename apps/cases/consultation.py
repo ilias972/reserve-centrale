@@ -14,6 +14,7 @@ from apps.requests.models import RequestLine
 from apps.requests.selectors import request_data
 
 from . import reading
+from .messages import displayed
 from .models import StockHold
 from .selectors import case_query
 
@@ -209,7 +210,7 @@ def dossier_context(request, actor, case):
                 "actor": event.operation.actor.display_name,
                 "at": event.operation.confirmed_at,
                 "status": STATUS[event.status],
-                "message": event.details.get("message", ""),
+                "message": displayed(event.details.get("message", "")),
                 "products": event.operation.auditevent.after.get("products", [])
                 if event.kind == "STOCK_RECONCILED"
                 else [],
@@ -226,7 +227,11 @@ def dossier_context(request, actor, case):
         "signalement_tab": "stock" if case.stock_case_id else "deliveries",
         "dossier_title": stock_title(case)
         if case.stock_case_id
-        else ("Manque signalé" if case.kind == "SHORTAGE" else "Erreur de quantité remise"),
+        else (
+            gettext("Manque signalé")
+            if case.kind == "SHORTAGE"
+            else gettext("Erreur de quantité remise")
+        ),
         "current_stocks": stocks,
         "blocked": any(row["hold"] for row in stocks),
         "can_verify_shortage": case.kind == "SHORTAGE"

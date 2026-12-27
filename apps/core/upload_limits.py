@@ -35,7 +35,7 @@ def _too_large_response(request=None):
 
 
 def _invalid_length_response(request=None):
-    error = {"code": "REQUEST_REFUSED", "message": "Requête refusée."}
+    error = {"code": "REQUEST_REFUSED", "message": gettext("Requête refusée.")}
     correlation_id = getattr(request, "correlation_id", None)
     if correlation_id is not None:
         error["correlation_id"] = str(correlation_id)
@@ -113,9 +113,9 @@ class PhotoUploadBodyLimitASGI:
             try:
                 content_length = int(raw_length)
             except (TypeError, ValueError):
-                return await self._send_error(send, 400, "Requête refusée.")
+                return await self._send_error(send, 400, gettext("Requête refusée."))
             if content_length < 0:
-                return await self._send_error(send, 400, "Requête refusée.")
+                return await self._send_error(send, 400, gettext("Requête refusée."))
             if content_length > limit:
                 return await self._send_error(send, 413, gettext("Fichier trop volumineux."))
 

@@ -1039,3 +1039,11 @@ msgstr "Close navigation"
 msgid ""
 "Faites défiler le tableau horizontalement pour consulter les autres colonnes."
 msgstr "Scroll the table horizontally to see the other columns."
+
+#: static/purchasing/editor.js
+msgid "%(supplier)s · Achat du %(date)s"
+msgstr "%(supplier)s · Purchased on %(date)s"
+
+#: static/purchasing/editor.js
+msgid "%(name)s : annuler %(quantity)s %(unit)s ; %(waiting)s resteront attendus."
+msgstr "%(name)s: cancel %(quantity)s %(unit)s; %(waiting)s will still be expected."

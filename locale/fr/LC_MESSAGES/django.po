@@ -6421,3 +6421,53 @@ msgstr "Gestionnaire — démonstration"
 #: templates/assistant/catalog.html:1
 msgid "Votre demande est vide. Utilisez + sur un produit."
 msgstr "Votre demande est vide. Utilisez + sur un produit."
+
+#: apps/catalog/forms.py
+msgid "En euros (€). Facultatif."
+msgstr "En euros (€). Facultatif."
+
+#: apps/catalog/forms.py
+#, python-format
+msgid "Devise déjà enregistrée : %(currency)s. Conservée sans conversion."
+msgstr "Devise déjà enregistrée : %(currency)s. Conservée sans conversion."
+
+#: apps/purchasing/services.py
+#, python-format
+msgid "Le produit %(code)s a changé (unité actuelle : %(unit)s). Retirez cette ligne et choisissez à nouveau la référence après vérification. Les autres lignes sont conservées."
+msgstr "Le produit %(code)s a changé (unité actuelle : %(unit)s). Retirez cette ligne et choisissez à nouveau la référence après vérification. Les autres lignes sont conservées."
+
+#: apps/reporting/selectors.py
+msgid "Bloqué"
+msgstr "Bloqué"
+
+#: apps/requests/corrections.py
+msgid "Le reliquat sera abandonné : libération des seules réservations restantes, sans sortie physique."
+msgstr "Le reliquat sera abandonné : libération des seules réservations restantes, sans sortie physique."
+
+#: apps/requests/corrections.py
+msgid "Les seules quantités choisies seront réservées à nouveau ; aucune réouverture automatique."
+msgstr "Les seules quantités choisies seront réservées à nouveau ; aucune réouverture automatique."
+
+#: apps/requests/corrections.py
+msgid "Le nouvel opérateur prendra le relais ; aucun mouvement de stock ni changement d'auteur des remises précédentes."
+msgstr "Le nouvel opérateur prendra le relais ; aucun mouvement de stock ni changement d'auteur des remises précédentes."
+
+#: apps/cases/messages.py
+msgid "Correction refusée : conflit de stock à régulariser, puis opération d’origine à vérifier."
+msgstr "Correction refusée : conflit de stock à régulariser, puis opération d’origine à vérifier."
+
+#: apps/cases/messages.py
+msgid "Marchandises identifiées traitées par cette réception ; seules les unités régulières sont entrées en réserve."
+msgstr "Marchandises identifiées traitées par cette réception ; seules les unités régulières sont entrées en réserve."
+
+#: apps/accounts/models.py
+msgid "Navigateur"
+msgstr "Navigateur"
+
+#: apps/catalog/images.py
+msgid "Dimensions trop importantes pour cette photographie."
+msgstr "Dimensions trop importantes pour cette photographie."
+
+#: apps/catalog/images.py
+msgid "Utilisez une photographie fixe, sans animation."
+msgstr "Utilisez une photographie fixe, sans animation."

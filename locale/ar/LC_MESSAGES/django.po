@@ -6465,3 +6465,53 @@ msgstr "المدير — تجريبي"
 #: templates/assistant/catalog.html:1
 msgid "Votre demande est vide. Utilisez + sur un produit."
 msgstr "طلبك فارغ. استخدم + على أحد المنتجات."
+
+#: apps/catalog/forms.py
+msgid "En euros (€). Facultatif."
+msgstr "باليورو (€). اختياري."
+
+#: apps/catalog/forms.py
+#, python-format
+msgid "Devise déjà enregistrée : %(currency)s. Conservée sans conversion."
+msgstr "العملة المسجّلة سابقاً: %(currency)s. يُحتفظ بها دون تحويل."
+
+#: apps/purchasing/services.py
+#, python-format
+msgid "Le produit %(code)s a changé (unité actuelle : %(unit)s). Retirez cette ligne et choisissez à nouveau la référence après vérification. Les autres lignes sont conservées."
+msgstr "تغيّر الصنف %(code)s (الوحدة الحالية: %(unit)s). تحقق منه، ثم احذف هذا السطر واختر الصنف من جديد. تبقى الأسطر الأخرى محفوظة."
+
+#: apps/reporting/selectors.py
+msgid "Bloqué"
+msgstr "موقوف"
+
+#: apps/requests/corrections.py
+msgid "Le reliquat sera abandonné : libération des seules réservations restantes, sans sortie physique."
+msgstr "ستُغلق الكمية المتبقية باعتبارها متروكة. تُحرَّر الحجوزات المتبقية فقط، ولا يتغير المخزون الفعلي."
+
+#: apps/requests/corrections.py
+msgid "Les seules quantités choisies seront réservées à nouveau ; aucune réouverture automatique."
+msgstr "ستُحجز الكميات المختارة فقط من جديد. لا يُعاد فتح أي شيء تلقائياً."
+
+#: apps/requests/corrections.py
+msgid "Le nouvel opérateur prendra le relais ; aucun mouvement de stock ni changement d'auteur des remises précédentes."
+msgstr "سيتولى المُشغّل الجديد المتابعة. لا يتغير المخزون، وتبقى التسليمات السابقة باسم من نفّذها."
+
+#: apps/cases/messages.py
+msgid "Correction refusée : conflit de stock à régulariser, puis opération d’origine à vérifier."
+msgstr "رُفض التصحيح: يجب تسوية تعارض المخزون أولاً، ثم التحقق من العملية الأصلية."
+
+#: apps/cases/messages.py
+msgid "Marchandises identifiées traitées par cette réception ; seules les unités régulières sont entrées en réserve."
+msgstr "عالج هذا الاستلام البضائع المحددة. أُضيفت الوحدات النظامية فقط إلى المخزون."
+
+#: apps/accounts/models.py
+msgid "Navigateur"
+msgstr "متصفح"
+
+#: apps/catalog/images.py
+msgid "Dimensions trop importantes pour cette photographie."
+msgstr "أبعاد هذه الصورة كبيرة جداً."
+
+#: apps/catalog/images.py
+msgid "Utilisez une photographie fixe, sans animation."
+msgstr "استخدم صورة ثابتة دون حركة."

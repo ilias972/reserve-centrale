@@ -409,6 +409,8 @@ def supplier_links(request, product_id):
 def history_text(key, value):
     if value is None:
         return ["—"]
+    if key == "status":
+        return [str(Product.Status(value).label)]
     if key == "permissions":
         return [
             gettext("%(unit)s (%(code)s): %(visibility)s, %(request)s, limit %(maximum)s")
@@ -466,7 +468,7 @@ def history(request, product_id):
         "unit": gettext("Unit"),
         "minimum": gettext("Low stock at"),
         "target": gettext("Target quantity"),
-        "status_label": gettext("Status"),
+        "status": gettext("Status"),
         "category_name": gettext("Category"),
         "photo_id": gettext("Photo version"),
         "permissions": gettext("Permissions and limits"),

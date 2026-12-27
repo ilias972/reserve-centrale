@@ -11,6 +11,7 @@ from apps.core.models import Operation, OperationIntent
 from apps.core.payloads import parse_uuid, payload_hash
 from apps.core.transactions import database_now
 
+from .messages import CORRECTION_BLOCKED
 from .models import StockCase, StockCaseProduct, StockHold
 
 
@@ -83,7 +84,7 @@ def open_stock_case(execution, stocks, shortages, *, source_case_id=None):
                 "UNDER_REVIEW",
                 {
                     "verification": True,
-                    "message": "Correction refusée : conflit de stock à régulariser, puis opération d’origine à vérifier.",
+                    "message": CORRECTION_BLOCKED,
                     "stock_case_id": str(case.pk),
                 },
             )

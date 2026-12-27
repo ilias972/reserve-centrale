@@ -41,8 +41,6 @@ class EncodedPhoto:
 def invalid_photo(message=None):
     if message is None:
         message = gettext("Fichier refusé. Choisissez une photographie JPEG, PNG ou WebP valide.")
-    else:
-        message = gettext(message)
     return BusinessError("INVALID_PHOTO", message, status=400)
 
 
@@ -73,9 +71,9 @@ def encode_photo(upload):
                 or max(image.size) > settings.PHOTO_MAX_DIMENSION
                 or min(image.size) < 1
             ):
-                raise invalid_photo("Dimensions trop importantes pour cette photographie.")
+                raise invalid_photo(gettext("Dimensions trop importantes pour cette photographie."))
             if getattr(image, "n_frames", 1) != 1:
-                raise invalid_photo("Utilisez une photographie fixe, sans animation.")
+                raise invalid_photo(gettext("Utilisez une photographie fixe, sans animation."))
             image.verify()
         with Image.open(io.BytesIO(raw)) as original:
             original.load()

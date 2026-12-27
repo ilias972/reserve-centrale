@@ -178,7 +178,10 @@ def create(execution, resources, payload):
         if row["expected_product_version"] != product.version:
             raise BusinessError(
                 "STALE_PRODUCT_VERSION",
-                f"Le produit {product.code} a changé (unité actuelle : {product.unit}). Retirez cette ligne et choisissez à nouveau la référence après vérification. Les autres lignes sont conservées.",
+                gettext(
+                    "Le produit %(code)s a changé (unité actuelle : %(unit)s). Retirez cette ligne et choisissez à nouveau la référence après vérification. Les autres lignes sont conservées."
+                )
+                % {"code": product.code, "unit": product.unit},
                 details={
                     "product_id": str(product.pk),
                     "current_unit": product.unit,

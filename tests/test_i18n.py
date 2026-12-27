@@ -8,6 +8,7 @@ from django.utils import translation
 from django.utils.translation import gettext
 
 from apps.accounts.middleware import AccountSessionMiddleware
+from apps.cases.messages import CORRECTION_BLOCKED, IDENTIFIED_GOODS_RECEIVED, displayed
 from apps.catalog.views import REFERENCES
 from apps.core.i18n import set_language
 from apps.core.middleware import ExplicitLanguageMiddleware
@@ -212,6 +213,15 @@ class LanguageCatalogTests(SimpleTestCase):
         response = Client().get("/i18n/jsi18n/")
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "globals.gettext = django.gettext", html=False)
+
+
+class HistoryMessageTests(SimpleTestCase):
+    def test_only_the_messages_of_the_application_are_translated(self):
+        with translation.override("en"):
+            self.assertTrue(displayed(CORRECTION_BLOCKED).startswith("Correction blocked:"))
+            self.assertTrue(displayed(IDENTIFIED_GOODS_RECEIVED).startswith("This receipt"))
+            for typed in ("", "Bloqué", "Carton ouvert"):
+                self.assertEqual(displayed(typed), typed)
 
 
 class LocalizedNavigationLabelsTests(SimpleTestCase):

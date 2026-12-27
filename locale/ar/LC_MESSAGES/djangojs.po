@@ -1046,3 +1046,11 @@ msgstr "إغلاق التنقل"
 msgid ""
 "Faites défiler le tableau horizontalement pour consulter les autres colonnes."
 msgstr "مرّر الجدول أفقيًا لعرض الأعمدة الأخرى."
+
+#: static/purchasing/editor.js
+msgid "%(supplier)s · Achat du %(date)s"
+msgstr "%(supplier)s · تاريخ الشراء: %(date)s"
+
+#: static/purchasing/editor.js
+msgid "%(name)s : annuler %(quantity)s %(unit)s ; %(waiting)s resteront attendus."
+msgstr "%(name)s: إلغاء %(quantity)s %(unit)s؛ وسيبقى %(waiting)s منتظرًا."

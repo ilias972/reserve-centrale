@@ -279,6 +279,23 @@ class CatalogTests(CatalogFixtures, TransactionTestCase):
         )
         self.assertEqual(self.admin_client.get(f"/api/v1/products/{product.pk}").status_code, 200)
 
+    def test_the_history_shows_the_status_in_the_language_of_the_reader(self):
+        product = self.create_product()
+        response = self.post_json(
+            f"/api/v1/products/{product.pk}/archive",
+            {"expected_version": product.version, "confirmed": True},
+        )
+        self.assertEqual(response.status_code, 200, response.content)
+        for language, before, after in (
+            ("fr", "Non inventorié", "Archivé"),
+            ("en", "Not counted", "Archived"),
+        ):
+            with self.subTest(language=language):
+                self.admin_client.cookies["reserve_language"] = language
+                page = self.admin_client.get(f"/catalogue/{product.pk}/historique")
+                self.assertContains(page, before)
+                self.assertContains(page, after)
+
     def test_floor_rights_differ_and_missing_invalid_ceiling_is_never_unlimited(self):
         product = self.create_product()
         rows = [

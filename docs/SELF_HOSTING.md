@@ -72,7 +72,7 @@ This saves the database and the photos in `deploy/backups/<date>`, while the app
 ./restore.sh backups/2027-01-31-030000
 ```
 
-The script asks for confirmation, puts back the database and the photos, signs everyone out and checks the result. It does not delete the data from before: it keeps that database under the name shown at the end. If the backup cannot be read, nothing changes.
+The script checks that the backup is intact, asks for confirmation, puts back the database and the photos, signs everyone out and checks the result. It does not delete the data from before: it keeps that database under the name shown at the end. If the backup is damaged, nothing changes.
 
 To move to a new server, or to recover from a lost one, install the application there first, then restore the backup. Use the version that made the backup, or a newer one.
 

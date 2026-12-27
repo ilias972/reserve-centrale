@@ -324,6 +324,12 @@ jobs:
       - name: Back up, delete everything, install again and restore
         run: |
           ./backup.sh
+          cp -r backups/* "$RUNNER_TEMP/damaged"
+          truncate --size=-1 "$RUNNER_TEMP/damaged/photos.tar"
+          if echo yes | ./restore.sh "$RUNNER_TEMP/damaged"; then
+            echo "A damaged backup was accepted." >&2
+            exit 1
+          fi
           docker compose down --volumes
           docker compose up --detach
           echo yes | ./restore.sh backups/*

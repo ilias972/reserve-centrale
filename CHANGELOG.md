@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.4.1 — 2026-12-27 (experimental)
+
+Excel exports and the last messages now follow the chosen language.
+
+### Fixed
+
+- Excel exports ignored the chosen language: titles, column names and statuses stayed in French, and other labels in English. They now follow the language of the person who exports.
+- The last texts that stayed in French in the English and Arabic interfaces.
+- The history of an item shows its status in the language of the reader.
+
+### Changed
+
+- The management commands print their messages in English.
+
+### Upgrading from v0.4.0
+
+- There is no database migration. Follow [Update](docs/SELF_HOSTING.md#update).
+
+The [limitations](docs/LIMITATIONS.md) still apply.
+
 ## v0.4.0 — 2026-12-27 (experimental)
 
 Install the application without building it.

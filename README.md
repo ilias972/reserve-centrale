@@ -45,7 +45,7 @@ This demo runs a development server for you alone. Do not expose it to a network
 
 ## Install it on your server
 
-For real use, `deploy/` contains a separate Docker installation: HTTPS, data that stays, a restricted database account, backup and restore. You need a Linux server with Docker. Follow [Install it on your own server](docs/SELF_HOSTING.md).
+For real use, `deploy/` contains a separate Docker installation: a ready-made image, HTTPS, data that stays, a restricted database account, backup and restore. You need a Linux server with Docker, on a 64-bit x86 or ARM processor. Follow [Install it on your own server](docs/SELF_HOSTING.md).
 
 ## Screenshots
 

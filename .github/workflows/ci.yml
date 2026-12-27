@@ -294,8 +294,16 @@ jobs:
         run: docker compose down
 
   self-hosted:
-    name: Self-hosted installation
-    runs-on: ubuntu-24.04
+    name: Self-hosted installation (${{ matrix.architecture }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - architecture: amd64
+            runner: ubuntu-24.04
+          - architecture: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     defaults:
       run:

@@ -1,6 +1,9 @@
 # Used by the local demo (docker-compose.yml) and by the lasting installation (deploy/).
 FROM python:3.13-slim
 
+LABEL org.opencontainers.image.source="https://github.com/ilias972/reserve-centrale" \
+      org.opencontainers.image.licenses="MIT"
+
 ENV PYTHONUNBUFFERED=1
 WORKDIR /app
 

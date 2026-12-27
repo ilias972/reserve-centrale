@@ -1,0 +1,106 @@
+name: Docker image
+
+# Publishes the ready-made image that deploy/docker-compose.yml installs.
+# Runs when a release is published, then every month to include the security fixes of its base image.
+on:
+  release:
+    types:
+      - published
+  schedule:
+    - cron: "17 4 3 * *"
+
+permissions: {}
+
+concurrency: docker-image
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+
+jobs:
+  release:
+    name: Find the release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.find.outputs.tag }}
+      version: ${{ steps.find.outputs.version }}
+    steps:
+      - name: Take the new release, or the latest one
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEW_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          tag=${NEW_TAG:-$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)}
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build and try (${{ matrix.architecture }})
+    needs: release
+    strategy:
+      matrix:
+        include:
+          - architecture: amd64
+            runner: ubuntu-24.04
+          - architecture: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    env:
+      VERSION: ${{ needs.release.outputs.version }}
+      ARCHITECTURE: ${{ matrix.architecture }}
+    steps:
+      - name: Check out the release
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.release.outputs.tag }}
+          persist-credentials: false
+
+      - name: Build the image
+        run: docker build --pull --tag "$IMAGE:$VERSION" .
+
+      - name: Install the application with this image
+        working-directory: deploy
+        run: |
+          ./setup.sh localhost Etc/UTC
+          docker compose pull db proxy
+          docker compose up --detach --no-build --pull never
+          curl --fail --silent --show-error --insecure --retry 5 --retry-all-errors \
+            --output /dev/null https://localhost/connexion
+
+      - name: Publish the image for this architecture
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker tag "$IMAGE:$VERSION" "$IMAGE:$VERSION-$ARCHITECTURE"
+          docker push "$IMAGE:$VERSION-$ARCHITECTURE"
+
+  publish:
+    name: Publish
+    needs:
+      - release
+      - build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      packages: write
+    env:
+      VERSION: ${{ needs.release.outputs.version }}
+    steps:
+      - name: Join both architectures under the version number
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker buildx imagetools create --tag "$IMAGE:$VERSION" \
+            --annotation "index:org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --annotation "index:org.opencontainers.image.description=Réserve centrale $VERSION, installed by deploy/docker-compose.yml" \
+            "$IMAGE:$VERSION-amd64" "$IMAGE:$VERSION-arm64"
+          docker buildx imagetools inspect "$IMAGE:$VERSION"

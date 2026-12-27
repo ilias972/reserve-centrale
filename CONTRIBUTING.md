@@ -22,7 +22,7 @@ There is no required commit-message format or contributor licence agreement at t
 
 ## Automated checks
 
-Pull requests targeting main run four GitHub Actions checks: Quality, Tests (PostgreSQL + Chromium), Docker demo, which starts the demo from the README, and Self-hosted installation, which follows docs/SELF_HOSTING.md up to a backup and its restore. The same checks run when changes are pushed to main. They use temporary CI credentials, a disposable PostgreSQL service and simulated notification transports; no deployment or external email or push is performed. A green workflow run is useful review evidence, but branch protection is not configured by this document.
+Pull requests targeting main run four GitHub Actions checks: Quality, Tests (PostgreSQL + Chromium), Docker demo, which starts the demo from the README, and Self-hosted installation, which follows docs/SELF_HOSTING.md up to a backup and its restore, on x86 and ARM. The same checks run when changes are pushed to main. They use temporary CI credentials, a disposable PostgreSQL service and simulated notification transports; no deployment or external email or push is performed. A green workflow run is useful review evidence, but branch protection is not configured by this document.
 
 ## Application invariants
 

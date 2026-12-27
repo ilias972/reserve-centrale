@@ -7,8 +7,10 @@ x-logging: &logging
     max-size: 10m
     max-file: "3"
 
+# The "prepare" service downloads this image. If it is missing there, or with --build, it builds
+# the image from the code of the repository instead. The other services use the result.
 x-app: &app
-  image: reserve-centrale
+  image: ghcr.io/ilias972/reserve-centrale:0.3.0
   init: true
   logging: *logging
   volumes:

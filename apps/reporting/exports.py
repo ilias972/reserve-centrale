@@ -62,8 +62,9 @@ def cell(value, *, header=False):
 
 def workbook(name, rows, filters, metadata):
     title, columns = dataset(name)
+    labels = metadata.get("filter_labels", filters.public())
     records = [
-        [title],
+        [gettext(title)],
         [gettext("Extracted at"), metadata["extracted"]],
         [gettext("Time zone"), settings.TIME_ZONE],
         [
@@ -71,14 +72,14 @@ def workbook(name, rows, filters, metadata):
             gettext("Start inclusive: %(start)s; end exclusive: %(end)s")
             % {"start": filters.start, "end": filters.end},
         ],
-        [gettext("Filters"), str(metadata.get("filter_labels", filters.public()))],
+        [gettext("Filters"), "; ".join(f"{name}: {value}" for name, value in labels.items())],
         [
             gettext("Reading guide"),
             gettext(
                 "Stock is a current snapshot. Other data uses its business date; corrected quantities use the original event date."
             ),
         ],
-        columns,
+        [gettext(column) for column in columns],
     ]
     records.extend(row["cells"] for row in rows)
     from . import statistics

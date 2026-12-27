@@ -346,6 +346,20 @@ class ReportingTests(NotificationFixtures, TransactionTestCase):
         (ROOT / "stocks-exemple.xlsx").write_bytes(response.content)
         self.assertEqual(len(selectors.SCHEMAS["stocks"][1]), 10)
 
+    def test_the_export_follows_the_language_of_the_reader(self):
+        self.demandable_product()
+        for language, title, column, status, extracted in (
+            ("en", "Current stock levels", "Product reference", "Active", "Extracted at"),
+            ("fr", "État actuel des stocks", "Référence produit", "Actif", "Extrait le"),
+            ("ar", "مستويات المخزون الحالية", "مرجع المنتج", "نشط", "تاريخ الاستخراج"),
+        ):
+            with self.subTest(language=language):
+                self.admin_client.cookies["reserve_language"] = language
+                texts = list(sheet(self.export().content).itertext())
+                self.assertEqual(texts[0], title)
+                for text in (column, status, extracted):
+                    self.assertIn(text, texts)
+
     def test_every_export_valid_and_typed_no_secret(self):
         self.completed()
         for name in selectors.SCHEMAS:

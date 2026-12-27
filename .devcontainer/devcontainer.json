@@ -3,7 +3,7 @@
   "name": "Réserve centrale demo",
   // No image is named, so GitHub uses its default one, which includes Docker.
   // Reading the logs from the start shows the accounts again when the codespace is reopened.
-  "postAttachCommand": "docker compose up --detach && docker compose logs --follow app",
+  "postAttachCommand": "docker compose up --detach && docker compose logs --follow --no-log-prefix app",
   "forwardPorts": [8000],
   "portsAttributes": {
     // The terminal shows the address once the demo is ready. Opening it earlier would fail.

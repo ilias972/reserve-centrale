@@ -2,8 +2,10 @@
 
 import io
 import os
+import re
 from unittest.mock import patch
 
+from django.contrib.auth.password_validation import validate_password
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.db import connection
@@ -96,7 +98,10 @@ class DemoSeedTests(TransactionTestCase):
         )
         balance = StockBalance.objects.get(product__code="DEMO-ITEM-001")
         self.assertEqual((balance.physical, balance.reserved, balance.available), (22, 1, 21))
-        self.assertEqual(first_output.getvalue().count(": Demo-"), 3)
+        passwords = re.findall(r"^demo_\w+: (Demo(?:-\w{4}){3})$", first_output.getvalue(), re.M)
+        self.assertEqual(len(set(passwords)), 3)
+        for password in passwords:
+            validate_password(password)
 
         counts_before = (
             User.objects.count(),

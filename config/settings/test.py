@@ -39,7 +39,7 @@ if (
     or DATABASES["default"]["HOST"] not in {"localhost", "127.0.0.1", "::1"}
 ):
     raise ImproperlyConfigured(
-        "Les tests doivent utiliser une base de test locale distincte, nommée test_stock_app_*."
+        "Tests must use a separate local test database named test_stock_app_*."
     )
 INSTALLED_APPS = [*INSTALLED_APPS, "tests.probes"]  # noqa: F405
 ROOT_URLCONF = "tests.urls"

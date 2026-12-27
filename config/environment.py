@@ -19,7 +19,7 @@ def load_local_environment():
             continue
         key, separator, value = line.partition("=")
         if not separator or not key.replace("_", "").isalnum():
-            raise ImproperlyConfigured("Ligne .env invalide.")
+            raise ImproperlyConfigured("Invalid line in .env.")
         if value.startswith('"'):
             value = json.loads(value)
         os.environ.setdefault(key, value)
@@ -28,7 +28,7 @@ def load_local_environment():
 def required(name):
     value = os.environ.get(name)
     if not value:
-        raise ImproperlyConfigured(f"Paramètre obligatoire manquant : {name}.")
+        raise ImproperlyConfigured(f"Missing required setting: {name}.")
     return value
 
 
@@ -40,7 +40,7 @@ def is_local_database(host):
 def database(role="runtime", sslmode="disable"):
     prefix = "RUNTIME_" if role == "runtime" else ""
     if role not in {"runtime", "migration"}:
-        raise ImproperlyConfigured("DATABASE_ROLE doit valoir runtime ou migration.")
+        raise ImproperlyConfigured("DATABASE_ROLE must be runtime or migration.")
     return {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": required("DATABASE_NAME"),

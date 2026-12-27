@@ -678,7 +678,7 @@ class ReceivingTests(ReceivingFixtures, TransactionTestCase):
         out = StringIO()
         call_command("check_receipts", stdout=out)
         call_command("check_purchase_orders", stdout=out)
-        self.assertIn("M8 cohérent", out.getvalue())
+        self.assertIn("Consistent receipts", out.getvalue())
         self.assertEqual(self.stock(p)[0], 3)
 
 

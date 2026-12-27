@@ -7,7 +7,7 @@ from apps.purchasing.models import OrderLine, PurchaseOrder
 
 
 class Command(BaseCommand):
-    help = "Contrôle les quantités et faits d’achat M7, sans modifier les données."
+    help = "Check the quantities of the supplier orders, without changing any data."
 
     def handle(self, *args, **options):
         with transaction.atomic(), connection.cursor() as cursor:
@@ -20,5 +20,5 @@ class Command(BaseCommand):
                 count += 1
             lines = OrderLine.objects.count()
         self.stdout.write(
-            f"Achats cohérents : {count} commande(s), {lines} ligne(s). Qf=F+A+W. Aucune donnée modifiée."
+            f"Consistent supplier orders: {count} order(s), {lines} line(s). Qf=F+A+W. No data was changed."
         )

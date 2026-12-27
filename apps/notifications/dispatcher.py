@@ -38,7 +38,7 @@ def initialize():
 def enqueue_events(limit=100):
     activation = Activation.objects.filter(pk=1).first()
     if activation is None:
-        raise RuntimeError("Initialisez M9 avant le worker : initialize_notifications.")
+        raise RuntimeError("Run initialize_notifications before the worker.")
     pending = (
         Outbox.objects.filter(created_at__gte=activation.started_at)
         .exclude(workitem__kind="EVENT")

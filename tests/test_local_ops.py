@@ -679,7 +679,7 @@ print(json.dumps(result))
             timeout=60,
         )  # noqa: S603
         self.assertNotEqual(worker.returncode, 0)
-        self.assertIn("worker suspendu", worker.stderr)
+        self.assertIn("the worker stays off", worker.stderr)
         # Base nouvellement restaurée conservée isolée pour investigation ; aucune base existante supprimée.
         evidence = Path(os.environ.get("M11_EVIDENCE_ROOT", "docs/recette/M11-LOCAL"))
         evidence.mkdir(parents=True, exist_ok=True)

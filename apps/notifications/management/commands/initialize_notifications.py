@@ -4,10 +4,10 @@ from apps.notifications.dispatcher import initialize
 
 
 class Command(BaseCommand):
-    help = "Active M9 sans rejouer les événements antérieurs ; aucun envoi externe."
+    help = "Turn on notifications without replaying earlier events. Nothing is sent outside."
 
     def handle(self, *args, **options):
         row = initialize()
         self.stdout.write(
-            f"Notifications initialisées à {row.started_at.isoformat()} ; événements antérieurs exclus."
+            f"Notifications have been on since {row.started_at.isoformat()}. Earlier events are left out."
         )

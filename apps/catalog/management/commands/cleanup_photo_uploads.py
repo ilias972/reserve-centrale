@@ -41,7 +41,7 @@ class Command(BaseCommand):
             raise CommandError("This command only supports local private photo storage.")
         root = Path(storage.location)
         if not root.exists():
-            self.stdout.write("Simulation : aucun stockage local à nettoyer.")
+            self.stdout.write("Simulation: there is no local storage to clean.")
             return
         if not (root / ".inventory-app-private-photos").is_file():
             raise CommandError("Storage is not identified; no files were changed.")
@@ -82,6 +82,6 @@ class Command(BaseCommand):
                 if execute:
                     storage.delete(key)
         self.stdout.write(
-            f"{'Nettoyage' if execute else 'Simulation'} : {removed_assets} téléversement(s) abandonné(s), "
-            f"{removed_files} fichier(s) orphelin(s). Les photos confirmées et les téléversements prêts sont conservés."
+            f"{'Cleanup' if execute else 'Simulation'}: {removed_assets} abandoned upload(s), "
+            f"{removed_files} orphaned file(s). Confirmed photos and uploads ready to use are kept."
         )

@@ -677,7 +677,7 @@ class OperationTests(OperationFixtures, TransactionTestCase):
                 timeout=10,
             )
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn("base de test locale distincte", result.stderr)
+            self.assertIn("separate local test database", result.stderr)
 
     def test_test_configuration_refuses_reusing_the_test_role_as_owner(self):
         env = {**os.environ, "DATABASE_USER": settings.TEST_DATABASE_USER}

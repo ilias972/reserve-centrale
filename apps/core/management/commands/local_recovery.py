@@ -7,7 +7,7 @@ from apps.core import local_recovery as recovery
 
 
 class Command(BaseCommand):
-    help = "Sauvegarde chiffrée locale ; restauration dans une base neuve uniquement."
+    help = "Encrypted local backup. It can only be restored into a new database."
 
     def add_arguments(self, parser):
         parser.add_argument("action", choices=["keygen", "backup", "verify", "restore"])
@@ -48,6 +48,6 @@ class Command(BaseCommand):
             raise CommandError(str(exc)) from None
         except Exception:
             raise CommandError(
-                "RECOVERY_FAILED : aucune réussite annoncée ; consulter la procédure locale."
+                "RECOVERY_FAILED: nothing was completed. See the local procedure."
             ) from None
         self.stdout.write(json.dumps(result, ensure_ascii=False))

@@ -83,20 +83,18 @@ class Command(BaseCommand):
         self._check_target(database_name, options["confirm_demo_database"])
         if Product.objects.filter(code=SEED_CODE).exists():
             self._assert_complete_seed()
-            self.stdout.write("Démonstration déjà complète ; aucune donnée modifiée.")
+            self.stdout.write("The demo is already complete. No data was changed.")
             return
         manager = self._assert_empty_install()
         with translation.override(options["language"]):
             passwords = self._create(manager)
         self._assert_complete_seed()
 
-        self.stdout.write(self.style.SUCCESS("Données fictives créées par les services métier."))
-        self.stdout.write(
-            "Comptes de démonstration — mots de passe aléatoires affichés une seule fois :"
-        )
+        self.stdout.write(self.style.SUCCESS("Fictitious data created."))
+        self.stdout.write("Demo accounts, with random passwords shown only once:")
         for username, password in passwords.items():
             self.stdout.write(f"{username}: {password}")
-        self.stdout.write("Ne copiez pas ces mots de passe dans un journal ni dans Git.")
+        self.stdout.write("Do not copy these passwords into a log or into Git.")
 
     def _create(self, manager):
         manager_context = ActorContext(manager.pk, manager.auth_version)
@@ -363,7 +361,7 @@ class Command(BaseCommand):
             cursor.execute("SELECT current_database(), current_user")
             database_name, database_user = cursor.fetchone()
         if not database_name or not database_user:
-            raise CommandError("Impossible d'identifier la base PostgreSQL actuelle.")
+            raise CommandError("The current PostgreSQL database cannot be identified.")
         return database_name
 
     def _check_target(self, database_name, confirmed):
@@ -393,14 +391,14 @@ class Command(BaseCommand):
             or settings.EMAIL_BACKEND != "django.core.mail.backends.locmem.EmailBackend"
         ):
             raise CommandError(
-                "Génération refusée : confirmez une base PostgreSQL fictive locale dédiée, "
-                "son nom exact, l'environnement de développement et les transports externes désactivés."
+                "Nothing was created. The demo needs its own local PostgreSQL database, confirmed by its "
+                "exact name, the development settings, and external sending turned off."
             )
 
     def _assert_empty_install(self):
         active_managers = User.objects.filter(role=User.Role.ADMIN, is_active=True)
         if active_managers.count() != 1:
-            raise CommandError("Créez d'abord un unique compte Gestionnaire local.")
+            raise CommandError("First create a single local manager account.")
         manager = active_managers.get()
         guard = AccountGuard.objects.filter(pk=1, initialized=True).exists()
         business_rows = [
@@ -416,8 +414,8 @@ class Command(BaseCommand):
         ]
         if not guard or manager.must_change_password or any(business_rows):
             raise CommandError(
-                "La base n'est pas vierge ou le compte Gestionnaire doit encore changer son mot de passe. "
-                "Aucune donnée n'a été modifiée ; utilisez une nouvelle base de démonstration dédiée."
+                "The database is not empty, or the manager still has to change the temporary password. "
+                "No data was changed. Use a new database for the demo."
             )
         return manager
 
@@ -425,8 +423,8 @@ class Command(BaseCommand):
     def _expect(actual, expected, stage):
         if actual != expected:
             raise CommandError(
-                f"Génération interrompue à l'étape {stage} (HTTP {actual}). "
-                "Aucune reprise destructive n'est effectuée ; utilisez une nouvelle base dédiée."
+                f"The demo stopped at {stage} (HTTP {actual}). "
+                "Nothing was deleted. Use a new database for the demo."
             )
 
     def _assert_complete_seed(self):
@@ -459,12 +457,12 @@ class Command(BaseCommand):
             or not receipt_exists
         ):
             raise CommandError(
-                "La démonstration est partielle. Aucun effacement n'est tenté ; créez une nouvelle base dédiée."
+                "The demo is incomplete. Nothing was deleted. Use a new database for the demo."
             )
         for product in products:
             balance = product.stock
             if balance.physical is None or not 0 <= balance.reserved <= balance.physical:
-                raise CommandError("Le contrôle de stock de la démonstration a échoué.")
+                raise CommandError("The stock check of the demo failed.")
         request_line = RequestLine.objects.filter(request=request, product__code=SEED_CODE).get()
         if (
             request_line.quantity
@@ -477,14 +475,14 @@ class Command(BaseCommand):
             )
             != (3, 2, 0, 1)
         ):
-            raise CommandError("Le contrôle des quantités de demande a échoué.")
+            raise CommandError("The check of the request quantities failed.")
         order_line = OrderLine.objects.filter(order=order, product__code=SEED_CODE).get()
         if (
             order_line.quantity != order_line.received + order_line.cancelled + order_line.waiting
             or (order_line.quantity, order_line.received, order_line.cancelled, order_line.waiting)
             != (8, 4, 0, 4)
         ):
-            raise CommandError("Le contrôle des quantités de commande a échoué.")
+            raise CommandError("The check of the supplier order quantities failed.")
         demo_stock = StockBalance.objects.get(product__code=SEED_CODE)
         if (demo_stock.physical, demo_stock.reserved, demo_stock.available) != (22, 1, 21):
-            raise CommandError("Le contrôle du solde P/R/D a échoué.")
+            raise CommandError("The check of the P/R/D balance failed.")

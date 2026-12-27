@@ -125,7 +125,7 @@ def session_data(meta):
     return {
         "id": str(meta.pk),
         "user_id": str(meta.user_id),
-        "device": meta.device_label,
+        "device": gettext(meta.device_label),
         "created_at": meta.created_at.isoformat(),
         "last_seen_at": meta.last_seen_at.isoformat(),
         "idle_expires_at": meta.idle_expires_at.isoformat(),

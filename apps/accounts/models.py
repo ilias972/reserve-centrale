@@ -5,7 +5,7 @@ import uuid
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.db import models
 from django.db.models.functions import Lower
-from django.utils.translation import gettext_lazy
+from django.utils.translation import gettext_lazy, gettext_noop
 
 REQUESTER_ROLES = frozenset({"ASSISTANT", "DOCTOR"})
 
@@ -96,7 +96,7 @@ class UserSession(models.Model):
     absolute_expires_at = models.DateTimeField()
     revoked_at = models.DateTimeField(null=True)
     persistent = models.BooleanField(default=False)
-    device_label = models.CharField(max_length=120, default="Navigateur")
+    device_label = models.CharField(max_length=120, default=gettext_noop("Navigateur"))
 
     class Meta:
         indexes = [models.Index(fields=["user", "revoked_at"])]

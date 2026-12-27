@@ -1058,3 +1058,11 @@ msgid ""
 "Faites défiler le tableau horizontalement pour consulter les autres colonnes."
 msgstr ""
 "Faites défiler le tableau horizontalement pour consulter les autres colonnes."
+
+#: static/purchasing/editor.js
+msgid "%(supplier)s · Achat du %(date)s"
+msgstr "%(supplier)s · Achat du %(date)s"
+
+#: static/purchasing/editor.js
+msgid "%(name)s : annuler %(quantity)s %(unit)s ; %(waiting)s resteront attendus."
+msgstr "%(name)s : annuler %(quantity)s %(unit)s ; %(waiting)s resteront attendus."

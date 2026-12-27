@@ -348,9 +348,11 @@ jobs:
           fi
           grep "A manager account already exists" "$RUNNER_TEMP/refusal"
 
-      - name: Show the logs
+      - name: Show the logs and the ports in use
         if: failure()
-        run: docker compose logs
+        run: |
+          docker compose logs
+          sudo ss --listening --numeric --processes --tcp --udp
 
       - name: Remove the installation
         if: always()

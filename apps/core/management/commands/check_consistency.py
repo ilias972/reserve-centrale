@@ -7,7 +7,7 @@ from apps.core.consistency import check_consistency
 
 
 class Command(BaseCommand):
-    help = "Vérifie les invariants métier et les photos, sans correction ni écriture."
+    help = "Check the stock rules and the photos, without changing anything."
 
     def handle(self, *args, **options):
         try:
@@ -16,4 +16,4 @@ class Command(BaseCommand):
             raise CommandError("TECHNICAL_DATABASE_UNAVAILABLE_OR_TIMEOUT") from None
         self.stdout.write(json.dumps(report, ensure_ascii=False))
         if not report["ok"]:
-            raise CommandError("CONSISTENCY_FAILED : consulter les règles et objets ci-dessus.")
+            raise CommandError("CONSISTENCY_FAILED: see the rules and objects above.")

@@ -6421,3 +6421,53 @@ msgstr "Manager — demo"
 #: templates/assistant/catalog.html:1
 msgid "Votre demande est vide. Utilisez + sur un produit."
 msgstr "Your request is empty. Use + on a product."
+
+#: apps/catalog/forms.py
+msgid "En euros (€). Facultatif."
+msgstr "In euros (€). Optional."
+
+#: apps/catalog/forms.py
+#, python-format
+msgid "Devise déjà enregistrée : %(currency)s. Conservée sans conversion."
+msgstr "Currency already saved: %(currency)s. It is kept without conversion."
+
+#: apps/purchasing/services.py
+#, python-format
+msgid "Le produit %(code)s a changé (unité actuelle : %(unit)s). Retirez cette ligne et choisissez à nouveau la référence après vérification. Les autres lignes sont conservées."
+msgstr "Item %(code)s has changed (current unit: %(unit)s). Check it, then remove this line and select the item again. The other lines are kept."
+
+#: apps/reporting/selectors.py
+msgid "Bloqué"
+msgstr "Blocked"
+
+#: apps/requests/corrections.py
+msgid "Le reliquat sera abandonné : libération des seules réservations restantes, sans sortie physique."
+msgstr "The remainder will be closed as abandoned. Only the remaining reservations are released; on-hand stock does not change."
+
+#: apps/requests/corrections.py
+msgid "Les seules quantités choisies seront réservées à nouveau ; aucune réouverture automatique."
+msgstr "Only the chosen quantities will be reserved again. Nothing is reopened automatically."
+
+#: apps/requests/corrections.py
+msgid "Le nouvel opérateur prendra le relais ; aucun mouvement de stock ni changement d'auteur des remises précédentes."
+msgstr "The new operator will take over. Stock does not change, and earlier delivery records keep their original authors."
+
+#: apps/cases/messages.py
+msgid "Correction refusée : conflit de stock à régulariser, puis opération d’origine à vérifier."
+msgstr "Correction blocked: resolve the stock conflict first, then check the original operation."
+
+#: apps/cases/messages.py
+msgid "Marchandises identifiées traitées par cette réception ; seules les unités régulières sont entrées en réserve."
+msgstr "This receipt handled the identified goods. Only the regular units were added to stock."
+
+#: apps/accounts/models.py
+msgid "Navigateur"
+msgstr "Browser"
+
+#: apps/catalog/images.py
+msgid "Dimensions trop importantes pour cette photographie."
+msgstr "The dimensions of this photo are too large."
+
+#: apps/catalog/images.py
+msgid "Utilisez une photographie fixe, sans animation."
+msgstr "Use a still photo, without animation."

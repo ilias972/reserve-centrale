@@ -2,6 +2,7 @@
 
 from django.utils.translation import gettext
 
+from apps.cases.messages import IDENTIFIED_GOODS_RECEIVED
 from apps.cases.models import Case
 from apps.catalog.services import exact, quantity
 from apps.core import commands
@@ -266,7 +267,7 @@ def receive(execution, scope, payload):
                 execution,
                 source_case,
                 "ISOLATION_CONSUMED",
-                message="Marchandises identifiées traitées par cette réception ; seules les unités régulières sont entrées en réserve.",
+                message=IDENTIFIED_GOODS_RECEIVED,
             )
         )
     result = {

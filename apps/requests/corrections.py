@@ -648,9 +648,15 @@ def request_plan(action, data, payload):
             }
         )
     explanation = {
-        "close-remainder": "Le reliquat sera abandonné : libération des seules réservations restantes, sans sortie physique.",
-        "reopen": "Les seules quantités choisies seront réservées à nouveau ; aucune réouverture automatique.",
-        "reassign": "Le nouvel opérateur prendra le relais ; aucun mouvement de stock ni changement d'auteur des remises précédentes.",
+        "close-remainder": gettext(
+            "Le reliquat sera abandonné : libération des seules réservations restantes, sans sortie physique."
+        ),
+        "reopen": gettext(
+            "Les seules quantités choisies seront réservées à nouveau ; aucune réouverture automatique."
+        ),
+        "reassign": gettext(
+            "Le nouvel opérateur prendra le relais ; aucun mouvement de stock ni changement d'auteur des remises précédentes."
+        ),
     }[action]
     status_after = (
         "PARTIAL_CLOSED"
@@ -672,12 +678,13 @@ def request_plan(action, data, payload):
         "request_reference": request.reference,
         "lines": planned,
         "status_after": status_after,
-        "explanation": explanation,
         "next_operator_id": str(target.pk) if target else None,
         "next_operator_name": target.display_name if target else None,
         "operator_auth_version": target.auth_version if target else None,
     }
     result["preview_hash"] = fingerprint(result)
+    # Outside the fingerprint, because the language may change before the confirmation.
+    result["explanation"] = explanation
     return result
 
 

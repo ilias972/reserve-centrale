@@ -2,10 +2,12 @@ name: Docker image
 
 # Publishes the ready-made image that deploy/docker-compose.yml installs.
 # Runs when a release is published, then every month to include the security fixes of its base image.
+# "Run workflow" in the Actions tab publishes the image of the latest release again, for example after a failure.
 on:
   release:
     types:
       - published
+  workflow_dispatch:
   schedule:
     - cron: "17 4 3 * *"
 
@@ -99,8 +101,5 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          docker buildx imagetools create --tag "$IMAGE:$VERSION" \
-            --annotation "index:org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
-            --annotation "index:org.opencontainers.image.description=Réserve centrale $VERSION, installed by deploy/docker-compose.yml" \
-            "$IMAGE:$VERSION-amd64" "$IMAGE:$VERSION-arm64"
+          docker buildx imagetools create --tag "$IMAGE:$VERSION" "$IMAGE:$VERSION-amd64" "$IMAGE:$VERSION-arm64"
           docker buildx imagetools inspect "$IMAGE:$VERSION"

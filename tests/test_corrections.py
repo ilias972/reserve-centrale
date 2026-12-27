@@ -228,6 +228,20 @@ class CorrectionTests(CorrectionFixtures, TransactionTestCase):
         self.assertEqual(request.lines.get().delivered, 4)
         self.assert_request_consistent(request)
 
+    def test_a_preview_can_be_confirmed_in_another_language(self):
+        request, _products = self.prepare((10,))
+        self.deliver(request, [4], "LATER")
+        request.refresh_from_db()
+        url = f"/api/v1/requests/{request.pk}/close-remainder"
+        body = {"expected_version": request.version, "reason": "Vérifié.", "verification": True}
+        self.admin_client.cookies["reserve_language"] = "en"
+        preview = self.post_json(url + "/preview", body, self.admin_client).json()["preview"]
+        self.assertIn("The remainder will be closed as abandoned.", preview["explanation"])
+        self.admin_client.cookies["reserve_language"] = "ar"
+        body["preview_hash"] = preview["preview_hash"]
+        response = self.post_json(url, body, self.admin_client)
+        self.assertEqual(response.status_code, 200, response.content)
+
     def test_reopen_closed_quantities_standalone(self):
         request, products, delivery, case = self.completed()
         self.correct(delivery, case, [8])

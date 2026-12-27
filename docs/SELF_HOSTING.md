@@ -17,7 +17,7 @@ Replace `stock.example.org` with your domain name or the server's address, and `
 ```sh
 git clone https://github.com/ilias972/reserve-centrale.git
 cd reserve-centrale
-git switch --detach v0.4.0
+git switch --detach v0.4.1
 cd deploy
 ./setup.sh stock.example.org Europe/Paris
 docker compose up -d

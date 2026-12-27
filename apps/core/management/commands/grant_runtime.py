@@ -10,13 +10,13 @@ def grant_runtime(role):
         cursor.execute("SELECT current_user")
         migration_owner = cursor.fetchone()[0]
         if migration_owner == role:
-            raise CommandError("Le rôle runtime doit être distinct du propriétaire des migrations.")
+            raise CommandError("The runtime role must differ from the owner of the migrations.")
         cursor.execute(
             "SELECT rolsuper, rolcreatedb, rolcreaterole FROM pg_roles WHERE rolname=%s", [role]
         )
         privileges = cursor.fetchone()
         if privileges is None or any(privileges):
-            raise CommandError("Le rôle runtime doit exister sans privilèges d'administration.")
+            raise CommandError("The runtime role must exist and have no administration privilege.")
         cursor.execute("REVOKE CREATE ON SCHEMA public FROM PUBLIC")
         cursor.execute(
             sql.SQL("REVOKE CREATE ON SCHEMA public FROM {}").format(sql.Identifier(role))
@@ -25,8 +25,8 @@ def grant_runtime(role):
         cursor.execute("SELECT has_schema_privilege(%s, 'public', 'CREATE')", [role])
         if cursor.fetchone()[0]:
             raise CommandError(
-                "Le rôle runtime peut encore créer dans public. Un administrateur PostgreSQL "
-                "doit révoquer CREATE de PUBLIC avant de configurer ce rôle."
+                "The runtime role can still create objects in the public schema. A PostgreSQL "
+                "administrator must revoke CREATE from PUBLIC before this role is configured."
             )
         cursor.execute(
             sql.SQL("GRANT EXECUTE ON FUNCTION public.reserve_lock_actor(uuid) TO {}").format(
@@ -169,13 +169,11 @@ def grant_runtime(role):
 
 
 class Command(BaseCommand):
-    help = "Accorde les droits SQL M0–M9 ; aucun DELETE des comptes, de l'audit ou des sessions historiques."
+    help = "Grant the website its SQL permissions. It can never delete accounts, audit entries or past sessions."
 
     def handle(self, *args, **options):
         role = os.environ.get("RUNTIME_DATABASE_USER")
         if not role:
-            raise CommandError("RUNTIME_DATABASE_USER requis.")
+            raise CommandError("RUNTIME_DATABASE_USER is required.")
         grant_runtime(role)
-        self.stdout.write(
-            "Droits runtime M0–M9 appliqués à la base configurée ; aucun compte créé."
-        )
+        self.stdout.write("Permissions granted to the runtime role. No account was created.")

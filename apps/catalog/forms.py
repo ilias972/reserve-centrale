@@ -162,9 +162,10 @@ class SupplierRowForm(LabeledForm):
         self.initial["currency"] = currency
         self.fields["currency"].disabled = True
         self.fields["indicative_price"].help_text = (
-            "En euros (€). Facultatif."
+            gettext("En euros (€). Facultatif.")
             if currency == "EUR"
-            else f"Devise déjà enregistrée : {currency}. Conservée sans conversion."
+            else gettext("Devise déjà enregistrée : %(currency)s. Conservée sans conversion.")
+            % {"currency": currency}
         )
 
     def clean(self):

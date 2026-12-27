@@ -4,7 +4,7 @@ The interface uses Django's gettext catalogs. English (`en`) is the default, Fre
 
 ## Add or update a message
 
-1. Wrap user-visible Python strings in `gettext()` or `gettext_lazy()` and template strings in `{% translate %}` or `{% blocktranslate %}`. Keep technical identifiers and user-entered data unchanged.
+1. Wrap user-visible Python strings in `gettext()` or `gettext_lazy()` and template strings in `{% translate %}` or `{% blocktranslate %}`. Keep technical identifiers and user-entered data unchanged. Messages of the management commands are not part of the interface: write them in English, without `gettext()`.
 2. Extract messages from the project root:
 
    ```sh

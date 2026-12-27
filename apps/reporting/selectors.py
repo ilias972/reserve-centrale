@@ -357,7 +357,7 @@ def stock_rows(query):
                 s.available,
                 p.minimum,
                 p.target,
-                "Bloqué" if hasattr(p, "stock_hold") else "—",
+                gettext("Bloqué") if hasattr(p, "stock_hold") else "—",
             ],
             "url": f"/catalogue/{p.pk}",
             "product_id": str(p.pk),
@@ -679,7 +679,7 @@ def rows(actor, name, f, personal=False):
                     c.origin_operation.confirmed_at,
                     case_title(c),
                     KINDS[c.kind],
-                    classification.CATEGORIES[classification.primary_category(c.kind)],
+                    gettext(classification.CATEGORIES[classification.primary_category(c.kind)]),
                     STATES[c.status],
                     c.origin_operation.actor.display_name,
                 ],
@@ -809,7 +809,7 @@ def filter_fields(actor, name, f):
             *PurchaseOrder.Status.choices,
         ]
     elif name == "cases":
-        states = [("pending", "À traiter"), *STATES.items()]
+        states = [("pending", gettext_noop("À traiter")), *STATES.items()]
     else:
         states = []
     choices["action"] = (
@@ -840,9 +840,7 @@ def filter_fields(actor, name, f):
             )
             if len(bounded) > maximum_choices:
                 raise refused(
-                    gettext_noop(
-                        "La liste des choix dépasse la limite technique. Réduisez les filtres."
-                    )
+                    gettext("La liste des choix dépasse la limite technique. Réduisez les filtres.")
                 )
             result.append(
                 {

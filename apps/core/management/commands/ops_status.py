@@ -7,7 +7,7 @@ from apps.core.diagnostics import operational_status
 
 
 class Command(BaseCommand):
-    help = "Diagnostic local sans secrets ; code 1 en cas d'incident ou de vérification manquante."
+    help = "Local diagnosis without secrets. Exits with 1 after an incident or when a check is missing."
 
     def add_arguments(self, parser):
         parser.add_argument("--heartbeat-file")

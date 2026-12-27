@@ -9,7 +9,7 @@ from config.environment import database, is_local_database, required
 from .base import *  # noqa: F403
 
 if len(SECRET_KEY) < 50:  # noqa: F405
-    raise ImproperlyConfigured("DJANGO_SECRET_KEY de production trop court.")
+    raise ImproperlyConfigured("The production DJANGO_SECRET_KEY is too short.")
 ALLOWED_HOSTS = required("DJANGO_ALLOWED_HOSTS").split(",")
 if is_local_database(required("DATABASE_HOST")):
     DATABASES = {"default": database("runtime")}

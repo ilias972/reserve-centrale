@@ -6,7 +6,7 @@ from apps.inventory.models import StockEntry
 
 
 class Command(BaseCommand):
-    help = "Contrôle en lecture seule la reconstruction des soldes et les chaînes du registre ; aucune réparation."
+    help = "Check that the balances can be rebuilt from the ledger. Read only, no repair."
 
     def handle(self, *args, **options):
         with transaction.atomic(), connection.cursor() as cursor:
@@ -24,5 +24,5 @@ class Command(BaseCommand):
                 cursor.execute("SELECT public.reserve_assert_request(%s)", [identifier])
             entries = StockEntry.objects.count()
         self.stdout.write(
-            f"Registre cohérent : {count} produit(s), {entries} écriture(s). Aucune donnée modifiée."
+            f"Consistent ledger: {count} item(s), {entries} entry(ies). No data was changed."
         )

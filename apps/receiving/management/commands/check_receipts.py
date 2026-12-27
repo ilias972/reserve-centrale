@@ -7,16 +7,16 @@ from apps.receiving.models import ArrivalReport, QuarantineItem, Receipt
 
 
 class Command(BaseCommand):
-    help = "Vérifie les reçus et unités isolées M8 sans modifier les données."
+    help = "Check the receipts and the isolated units, without changing any data."
 
     def handle(self, *args, **options):
         counts = {}
         with transaction.atomic(), connection.cursor() as cursor:
             cursor.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
             for label, model, function in [
-                ("reçus", Receipt, "reserve_m8_assert_receipt"),
-                ("constats", ArrivalReport, "reserve_m8_assert_report"),
-                ("isolations", QuarantineItem, "reserve_m8_assert_item"),
+                ("receipt(s)", Receipt, "reserve_m8_assert_receipt"),
+                ("report(s)", ArrivalReport, "reserve_m8_assert_report"),
+                ("isolated item(s)", QuarantineItem, "reserve_m8_assert_item"),
             ]:
                 count = 0
                 for identifier in (
@@ -26,7 +26,7 @@ class Command(BaseCommand):
                     count += 1
                 counts[label] = count
         self.stdout.write(
-            "M8 cohérent : "
+            "Consistent receipts: "
             + ", ".join(f"{n} {label}" for label, n in counts.items())
-            + ". Aucune donnée modifiée."
+            + ". No data was changed."
         )

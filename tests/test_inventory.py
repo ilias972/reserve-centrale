@@ -542,7 +542,7 @@ class InventoryTests(InventoryFixtures, TransactionTestCase):
         self.assertEqual(balance.latest_entry_id, entries[-1].pk)
         output = io.StringIO()
         call_command("check_stock_ledger", stdout=output)
-        self.assertIn("Registre cohérent", output.getvalue())
+        self.assertIn("Consistent ledger", output.getvalue())
         with self.assertRaises(DatabaseError), transaction.atomic():
             StockEntry.objects.filter(pk=entries[0].pk).update(physical_after=9)
         with self.assertRaises(DatabaseError), transaction.atomic():

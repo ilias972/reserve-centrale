@@ -10,7 +10,7 @@ x-logging: &logging
 # The "prepare" service downloads this image. If it is missing there, or with --build, it builds
 # the image from the code of the repository instead. The other services use the result.
 x-app: &app
-  image: ghcr.io/ilias972/reserve-centrale:0.4.0
+  image: ghcr.io/ilias972/reserve-centrale:0.4.1
   init: true
   logging: *logging
   volumes:
@@ -99,6 +99,7 @@ services:
       - --threads=4
       - --timeout=60
       - --worker-tmp-dir=/dev/shm
+      - --no-control-socket
     healthcheck:
       test:
         - CMD

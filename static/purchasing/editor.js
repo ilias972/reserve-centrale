@@ -66,10 +66,10 @@
     if(!body.lines.length){operation.message(gettext("Sélectionnez au moins un produit et une quantité positive."),true);return;}
     checked=body;const target=document.getElementById("purchase-review-lines");target.replaceChildren();
     if(cfg.mode==="purchase"){
-      paragraph(target,`${document.getElementById("purchase-supplier").selectedOptions[0].textContent} · Achat du ${body.purchased_on}`);
+      paragraph(target,window.ReserveI18n.format(gettext("%(supplier)s · Achat du %(date)s"),{supplier:document.getElementById("purchase-supplier").selectedOptions[0].textContent,date:window.ReserveUI.date(body.purchased_on)}));
       for(const row of selected.values())paragraph(target,window.ReserveI18n.format(gettext("%(name)s : %(quantity)s %(unit)s réellement achetés."),{name:row.product.name,quantity:row.input.value,unit:row.product.unit}));
       if(body.amount)paragraph(target,window.ReserveI18n.format(gettext("Montant déclaré : %(amount)s %(currency)s"),{amount:body.amount,currency:body.currency}));
-    }else for(const row of body.lines){const line=cfg.lines.find(l=>l.id===row.order_line_id);paragraph(target,`${line.name} : annuler ${row.quantity} ${line.unit} ; ${line.waiting-row.quantity} resteront attendus.`);}
+    }else for(const row of body.lines){const line=cfg.lines.find(l=>l.id===row.order_line_id);paragraph(target,window.ReserveI18n.format(gettext("%(name)s : annuler %(quantity)s %(unit)s ; %(waiting)s resteront attendus."),{name:line.name,quantity:row.quantity,unit:line.unit,waiting:line.waiting-row.quantity}));}
     review.hidden=false;states();
   });
   confirm.addEventListener("click",()=>{if(checked && form.reportValidity())operation.send(cfg.url,checked);});

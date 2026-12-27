@@ -12,7 +12,7 @@ from apps.core.local_recovery import sha, table_snapshot, write_private
 
 
 class Command(BaseCommand):
-    help = "Atteste un contrôle réellement exécuté sur la base restaurée isolée."
+    help = "Record a check that was really run on the isolated restored database."
 
     def add_arguments(self, parser):
         parser.add_argument("--backup-directory", required=True)

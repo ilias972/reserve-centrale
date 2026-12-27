@@ -118,7 +118,7 @@ class DemoSeedTests(TransactionTestCase):
             Receipt.objects.count(),
         )
         self.assertEqual(counts_after, counts_before)
-        self.assertIn("aucune donnée modifiée", second_output.getvalue())
+        self.assertIn("No data was changed", second_output.getvalue())
         self.assertNotIn("Demo-", second_output.getvalue())
 
     def test_seed_names_follow_the_requested_language(self):

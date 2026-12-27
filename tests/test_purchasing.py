@@ -583,7 +583,7 @@ class PurchaseTests(PurchaseFixtures, TransactionTestCase):
 
         output = StringIO()
         call_command("check_purchase_orders", stdout=output)
-        self.assertIn("1 commande(s), 1 ligne(s)", output.getvalue())
+        self.assertIn("1 order(s), 1 line(s)", output.getvalue())
         for model, pk, change in [
             (PurchaseOrder, order.pk, {"supplier_name": "Altération"}),
             (OrderLine, line.pk, {"quantity": 99}),

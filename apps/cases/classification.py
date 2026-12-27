@@ -1,10 +1,11 @@
 """A11.3–4 : une nature principale par dossier, indépendante de son traitement."""
 
 from django.db.models import Count
+from django.utils.translation import gettext_noop
 
 from . import reading
 
-CATEGORIES = {"TO_VERIFY": "À vérifier", "REPORTS": "Signalements"}
+CATEGORIES = {"TO_VERIFY": gettext_noop("À vérifier"), "REPORTS": gettext_noop("Signalements")}
 BY_KIND = {
     "SURPLUS": "TO_VERIFY",
     "DELIVERY_ERROR": "TO_VERIFY",

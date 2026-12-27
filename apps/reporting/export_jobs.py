@@ -57,6 +57,8 @@ def generate(actor, name, filters, *, started=None):
             "USE_TZ",
             "LANGUAGE_CODE",
             "LANGUAGES",
+            "LOCALE_PATHS",
+            "FORMAT_MODULE_PATH",
             "OPERATION_GENERATION",
             "REPORTING_MAX_DAYS",
             "REPORTING_MAX_CHOICES",

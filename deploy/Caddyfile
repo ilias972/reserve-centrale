@@ -1,6 +1,8 @@
 {
 	# Lets browsers open an address such as https://192.168.1.20.
 	default_sni {$SITE_HOST}
+	# Nothing inside this container needs to trust the certificate it makes for a local network.
+	skip_install_trust
 	servers {
 		trusted_proxies static {$TRUSTED_PROXIES}
 		trusted_proxies_strict

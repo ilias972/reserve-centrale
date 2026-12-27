@@ -99,6 +99,7 @@ services:
       - --threads=4
       - --timeout=60
       - --worker-tmp-dir=/dev/shm
+      - --no-control-socket
     healthcheck:
       test:
         - CMD

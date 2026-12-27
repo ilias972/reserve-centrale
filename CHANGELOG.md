@@ -10,6 +10,7 @@ First version with the ready-made image. Excel exports and the last messages now
 - Excel exports ignored the chosen language: titles, column names and statuses stayed in French, and other labels in English. They now follow the language of the person who exports.
 - The last texts that stayed in French in the English and Arabic interfaces.
 - The history of an item shows its status in the language of the reader.
+- An installation starts without two harmless errors in its logs.
 
 ### Changed
 

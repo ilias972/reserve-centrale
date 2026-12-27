@@ -30,11 +30,12 @@ def create_manager(language):
     from django.utils.translation import gettext, override
 
     from apps.accounts.services import bootstrap_admin
+    from apps.core.management.commands.seed_demo import demo_password
 
     with override(language):
         display_name = gettext("Gestionnaire — démonstration")
     _, temporary = bootstrap_admin(username=MANAGER, display_name=display_name)
-    password = "Demo-" + secrets.token_urlsafe(32) + "9!"
+    password = demo_password()
     client = Client(SERVER_NAME="127.0.0.1")
     for path, body in (
         ("/api/v1/auth/login", {"identifier": MANAGER, "password": temporary}),
@@ -109,18 +110,19 @@ def main():
         f"--language={language}",
         f"--confirm-demo-database={os.environ['DATABASE_NAME']}",
     )
-    accounts = [(MANAGER, password), *re.findall(r"^(demo_\w+): (\S+)$", seeded, re.MULTILINE)]
+    accounts = [*re.findall(r"^(demo_\w+): (\S+)$", seeded, re.MULTILINE), (MANAGER, password)]
 
+    print("Fictitious data only.", end=" ")
+    if codespace:
+        print("When you are done, delete this codespace: https://github.com/codespaces")
+    else:
+        print("Press Ctrl+C to stop; nothing is kept.")
+    # The address and the accounts come last, so that they stay visible in a small terminal.
     line = "-" * 68
     print(line)
     print(f"Demo ready: {codespace or f'http://127.0.0.1:{port}'}/connexion\n")
     for username, value in accounts:
         print(f"{username:<18}{value}")
-    print("\nFictitious data only.", end=" ")
-    if codespace:
-        print("When you are done, delete this codespace:\nhttps://github.com/codespaces")
-    else:
-        print("Press Ctrl+C to stop; nothing is kept.")
     print(line)
 
     # Listens inside the container; docker-compose.yml publishes it on 127.0.0.1 only.

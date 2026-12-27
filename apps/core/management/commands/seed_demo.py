@@ -62,6 +62,13 @@ REQUESTS = [
 ]
 
 
+def demo_password():
+    """Random, short enough to read and retype, without characters that look alike."""
+    characters = "abcdefghjkmnpqrstuvwxyz23456789"
+    groups = ["".join(secrets.choice(characters) for _place in range(4)) for _group in range(3)]
+    return "-".join(["Demo", *groups])
+
+
 class Command(BaseCommand):
     help = "Create fictitious demo data in a confirmed, isolated local PostgreSQL database."
 
@@ -112,7 +119,7 @@ class Command(BaseCommand):
             for code, name in FLOORS
         }
         for username, role, display_name, floor_code in DEMO_USERS:
-            password = "Demo-" + secrets.token_urlsafe(32) + "9!"
+            password = demo_password()
             User.objects.create_user(
                 username,
                 password,

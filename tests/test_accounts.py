@@ -33,6 +33,11 @@ SECOND_PASSWORD = "Autre phrase fictive nouvelle 2026 !"
 class AccountFixtures:
     def tearDown(self):
         commands._registry.pop("m0.test.counter", None)
+        # In browser tests, the server may still be answering a page that has just been closed.
+        # Emptying the database at the same moment can block both (deadlock): let it finish first.
+        for thread in threading.enumerate():
+            if thread.name.endswith("(process_request_thread)"):
+                thread.join(timeout=10)
         super().tearDown()
 
     def setUp(self):

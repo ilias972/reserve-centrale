@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The demo ends its start messages with its address and its accounts, and the passwords are shorter.
+
 ## v0.4.1 — 2026-12-27 (experimental)
 
 First version with the ready-made image. Excel exports and the last messages now follow the chosen language.

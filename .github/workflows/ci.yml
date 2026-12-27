@@ -317,6 +317,9 @@ jobs:
       - name: Install the application and create the manager
         run: |
           ./setup.sh localhost Europe/Paris
+          # Some GitHub machines listen on 127.0.0.2:443, which blocks 443 on every address:
+          # https://github.com/actions/runner-images/issues/15496
+          printf 'HTTP_PORT=127.0.0.1:80\nHTTPS_PORT=127.0.0.1:443\n' >> .env
           docker compose up --detach --build
           docker compose run --rm -T tools bootstrap_admin \
             --username manager --display-name "Stock manager" --confirm > /dev/null
@@ -348,11 +351,9 @@ jobs:
           fi
           grep "A manager account already exists" "$RUNNER_TEMP/refusal"
 
-      - name: Show the logs and the ports in use
+      - name: Show the logs
         if: failure()
-        run: |
-          docker compose logs
-          sudo ss --listening --numeric --processes --tcp --udp
+        run: docker compose logs
 
       - name: Remove the installation
         if: always()

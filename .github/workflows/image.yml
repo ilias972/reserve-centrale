@@ -43,6 +43,7 @@ jobs:
     name: Build and try (${{ matrix.architecture }})
     needs: release
     strategy:
+      fail-fast: false
       matrix:
         include:
           - architecture: amd64
@@ -71,6 +72,9 @@ jobs:
         working-directory: deploy
         run: |
           ./setup.sh localhost Etc/UTC
+          # Some GitHub machines listen on 127.0.0.2:443, which blocks 443 on every address:
+          # https://github.com/actions/runner-images/issues/15496
+          printf 'HTTP_PORT=127.0.0.1:80\nHTTPS_PORT=127.0.0.1:443\n' >> .env
           docker compose pull db proxy
           docker compose up --detach --no-build --pull never
           curl --fail --silent --show-error --insecure --retry 5 --retry-all-errors \
@@ -82,7 +86,12 @@ jobs:
         run: |
           echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           docker tag "$IMAGE:$VERSION" "$IMAGE:$VERSION-$ARCHITECTURE"
-          docker push "$IMAGE:$VERSION-$ARCHITECTURE"
+          # The registry sometimes refuses a layer ("unknown blob") and accepts it a little later.
+          for attempt in 1 2 3 4 5; do
+            docker push "$IMAGE:$VERSION-$ARCHITECTURE" && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1
 
   publish:
     name: Publish

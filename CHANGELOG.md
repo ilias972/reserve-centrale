@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.3.0 — not released yet (experimental)
+## v0.3.0 — 2026-12-27 (experimental)
 
 Install the application for real, on your own server.
 
@@ -19,6 +19,8 @@ Install the application for real, on your own server.
 ### Upgrading from v0.2.0
 
 - There is one database migration and one new dependency, Gunicorn.
+
+About ten rarer messages still appear in French. The [limitations](docs/LIMITATIONS.md) still apply.
 
 ## v0.2.0 — 2026-12-26 (experimental)
 

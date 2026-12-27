@@ -6,11 +6,19 @@
 
 Réserve centrale is an open-source, self-hosted application for teams that share a stockroom and still track it in a spreadsheet or on paper slips. Each department sees only the items it may request, up to a set limit. Quantities are reserved as soon as a request is sent, then handed out in full or in part. Managers follow stock, supplier orders and history in one place.
 
-The interface is available in English, French and Arabic, with a right-to-left layout for Arabic. The current version, [v0.2.0](https://github.com/ilias972/reserve-centrale/releases/tag/v0.2.0), is an experimental release.
+The interface is available in English, French and Arabic, with a right-to-left layout for Arabic. The current version, [v0.3.0](https://github.com/ilias972/reserve-centrale/releases/tag/v0.3.0), is an experimental release.
 
 ![Animated walkthrough: a requester sends a request, the stockroom hands out part of it, the movement appears in the history, and the dashboard switches from English to French and Arabic.](docs/screenshots/demo.gif)
 
-## Try it with Docker
+## Try it
+
+### In your browser
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ilias972/reserve-centrale?quickstart=1)
+
+GitHub runs the demo on a machine reserved for you, so there is nothing to install. A code editor opens in your browser and the demo starts in its terminal, at the bottom. You need a GitHub account; the demo uses its [free monthly allowance](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces).
+
+### On your computer
 
 You need Git and [Docker](https://docs.docker.com/get-started/get-docker/).
 
@@ -20,18 +28,20 @@ cd reserve-centrale
 docker compose up
 ```
 
-The first run downloads and builds the images, so allow a few minutes. When the terminal shows `Demo ready`, open <http://127.0.0.1:8000/connexion> and sign in with one of the accounts it lists. Passwords are random and change at every start.
+### Follow one request
 
-Follow one request from start to finish, signing out between accounts:
+The first start takes a few minutes. When the terminal shows `Demo ready`, open the address on that line and sign in with one of the accounts listed below it. Passwords are random and change at every start.
+
+Then follow a request from start to finish, signing out between accounts:
 
 1. As `demo_requester_a`, choose **Make a request**, add a few units and send it. The quantity is reserved at once.
 2. As `demo_preparer`, open **Requests** and take responsibility for it. Lower the quantity, choose **The remainder will be delivered later** and confirm. The rest stays reserved.
 3. As `demo_manager`, open **Movements** to see what left the stockroom, then **Dashboard**.
 4. Switch to French or Arabic with the language selector. To get the demo data in that language too, set the `DEMO_LANGUAGE` environment variable to `fr` or `ar` before starting.
 
-The data is fictitious and kept in memory: press Ctrl+C and it is gone. If port 8000 is already in use, set the `DEMO_PORT` environment variable to another port.
+The data is fictitious and kept in memory: it is gone when the demo stops. To stop it, press Ctrl+C on your computer, or [delete the codespace](https://github.com/codespaces). If port 8000 is already in use on your computer, set the `DEMO_PORT` environment variable to another port.
 
-This demo runs a development server for your computer only. Do not expose it to a network.
+This demo runs a development server for you alone. Do not expose it to a network, and keep the port of a codespace private.
 
 ## Install it on your server
 

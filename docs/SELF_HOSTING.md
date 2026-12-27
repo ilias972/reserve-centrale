@@ -1,6 +1,6 @@
 # Install it on your own server
 
-This guide sets up a lasting installation for one organisation, on one Linux server, with Docker. To take a quick look first, use the [demo](../README.md#try-it-with-docker): it needs no configuration and keeps nothing.
+This guide sets up a lasting installation for one organisation, on one Linux server, with Docker. To take a quick look first, use the [demo](../README.md#try-it): it needs no configuration and keeps nothing.
 
 The application is still an experimental release. Read the [limitations](LIMITATIONS.md) before you rely on it.
 
@@ -72,7 +72,7 @@ This saves the database and the photos in `deploy/backups/<date>`, while the app
 ./restore.sh backups/2027-01-31-030000
 ```
 
-The script asks for confirmation, puts back the database and the photos, signs everyone out and checks the result. It does not delete the data from before: it keeps that database under the name shown at the end. If the backup cannot be read, nothing changes.
+The script checks that the backup is intact, asks for confirmation, puts back the database and the photos, signs everyone out and checks the result. It does not delete the data from before: it keeps that database under the name shown at the end. If the backup is damaged, nothing changes.
 
 To move to a new server, or to recover from a lost one, install the application there first, then restore the backup. Use the version that made the backup, or a newer one.
 

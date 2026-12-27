@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.3.0 — not released yet (experimental)
+## v0.3.0 — 2026-12-27 (experimental)
 
 Install the application for real, on your own server.
 
@@ -8,6 +8,7 @@ Install the application for real, on your own server.
 
 - Self-hosted installation in `deploy/`: Docker Compose with automatic HTTPS, data that stays, and a restricted database account for the website. See [Install it on your own server](docs/SELF_HOSTING.md).
 - `backup.sh` and `restore.sh` for that installation. A restore checks the backup first and keeps the previous database.
+- Demo in the browser: a button in the README opens it in GitHub Codespaces.
 - `TIME_ZONE` setting. Dates, reports and exports were always in Paris time; that remains the default.
 - A CI check that installs the application with the official images, backs it up and restores it.
 
@@ -18,6 +19,8 @@ Install the application for real, on your own server.
 ### Upgrading from v0.2.0
 
 - There is one database migration and one new dependency, Gunicorn.
+
+About ten rarer messages still appear in French. The [limitations](docs/LIMITATIONS.md) still apply.
 
 ## v0.2.0 — 2026-12-26 (experimental)
 

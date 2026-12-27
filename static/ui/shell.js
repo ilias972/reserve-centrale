@@ -1,8 +1,9 @@
 "use strict";
 window.ReserveUI = {
   date(value) {
-    const day = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? value+"T12:00:00Z" : value);
-    return Number.isNaN(day.getTime()) ? gettext("Date indisponible") : new Intl.DateTimeFormat(document.documentElement.lang,{timeZone:document.body.dataset.timeZone}).format(day);
+    // A date without a time is the same day in every time zone.
+    const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value), day = new Date(value);
+    return Number.isNaN(day.getTime()) ? gettext("Date indisponible") : new Intl.DateTimeFormat(document.documentElement.lang,{timeZone:dateOnly ? "UTC" : document.body.dataset.timeZone}).format(day);
   },
   icon(name) {
     const ns = "http://www.w3.org/2000/svg",

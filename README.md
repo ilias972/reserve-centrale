@@ -6,7 +6,7 @@
 
 Réserve centrale is an open-source, self-hosted application for teams that share a stockroom and still track it in a spreadsheet or on paper slips. Each department sees only the items it may request, up to a set limit. Quantities are reserved as soon as a request is sent, then handed out in full or in part. Managers follow stock, supplier orders and history in one place.
 
-The interface is available in English, French and Arabic, with a right-to-left layout for Arabic. The current version, [v0.3.0](https://github.com/ilias972/reserve-centrale/releases/tag/v0.3.0), is an experimental release.
+The interface is available in English, French and Arabic, with a right-to-left layout for Arabic. The current version, [v0.4.0](https://github.com/ilias972/reserve-centrale/releases/tag/v0.4.0), is an experimental release.
 
 ![Animated walkthrough: a requester sends a request, the stockroom hands out part of it, the movement appears in the history, and the dashboard switches from English to French and Arabic.](docs/screenshots/demo.gif)
 

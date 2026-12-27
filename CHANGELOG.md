@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.4.0 — 2026-12-27 (experimental)
+
+Install the application without building it.
+
+### Added
+
+- Ready-made Docker image for x86 and ARM servers, `ghcr.io/ilias972/reserve-centrale`. GitHub builds it from the code of each release, tries an installation with it, then publishes it. It is rebuilt every month with the security fixes of its base image.
+- A CI check that installs the application on ARM, as well as on x86.
+
+### Changed
+
+- The installation in `deploy/` downloads this image instead of building it on the server. Building it there is still possible: see [Use your own build](docs/SELF_HOSTING.md#use-your-own-build).
+
+### Upgrading from v0.3.0
+
+- There is no database migration. Follow [Update](docs/SELF_HOSTING.md#update), then delete the old image with `docker image rm reserve-centrale`.
+
+About ten rarer messages still appear in French. The [limitations](docs/LIMITATIONS.md) still apply.
+
 ## v0.3.0 — 2026-12-27 (experimental)
 
 Install the application for real, on your own server.

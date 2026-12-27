@@ -37,6 +37,23 @@ class LanguageSelectionBrowserTests(AccountFixtures, StaticLiveServerTestCase):
             browser.close()
         self.assertEqual(errors, [])
 
+    @override_settings(TIME_ZONE="Pacific/Kiritimati")
+    def test_dates_use_the_time_zone_of_the_installation(self):
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(headless=True)
+            page = browser.new_page()
+            page.goto(self.live_server_url + "/connexion")
+            page.get_by_label("Username", exact=True).fill(self.assistant.username)
+            page.get_by_label("Password", exact=True).fill(FICTIVE_PASSWORD)
+            page.get_by_role("button", name="Sign in", exact=True).click()
+            page.wait_for_url("**/mon-compte")
+            shown = page.evaluate(
+                "() => ['2026-12-26', '2026-12-26T11:00:00Z'].map(value => ReserveUI.date(value))"
+            )
+            browser.close()
+        # A purchase date stays the same day; a moment is converted, here to UTC+14.
+        self.assertEqual(shown, ["12/26/2026", "12/27/2026"])
+
     def test_reference_screens_render_translated_titles_in_all_languages(self):
         errors = []
         expected = {

@@ -2,10 +2,11 @@
 
 ## v0.4.1 — 2026-12-27 (experimental)
 
-Excel exports and the last messages now follow the chosen language.
+First version with the ready-made image. Excel exports and the last messages now follow the chosen language.
 
 ### Fixed
 
+- The ready-made image announced with v0.4.0 was not published: the last step of its publication failed. The installation of v0.4.0 builds the application on the server instead.
 - Excel exports ignored the chosen language: titles, column names and statuses stayed in French, and other labels in English. They now follow the language of the person who exports.
 - The last texts that stayed in French in the English and Arabic interfaces.
 - The history of an item shows its status in the language of the reader.

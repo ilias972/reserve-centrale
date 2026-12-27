@@ -1,7 +1,7 @@
 # Throwaway demo on your own computer: docker compose up
 # Every start creates an empty database in memory and fills it with fictitious data.
 # It runs Django's development server in debug mode: never expose it to a network.
-# For a lasting installation, follow docs/INSTALLATION.md instead.
+# For a lasting installation, follow docs/SELF_HOSTING.md instead.
 name: reserve-centrale-demo
 
 services:
@@ -36,6 +36,9 @@ services:
     environment:
       DEMO_PORT: "${DEMO_PORT:-8000}"
       DEMO_LANGUAGE: "${DEMO_LANGUAGE:-en}"
+      # Set only inside GitHub Codespaces.
+      CODESPACE_NAME: "${CODESPACE_NAME:-}"
+      GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN: "${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
       DJANGO_SETTINGS_MODULE: config.settings.development
       DJANGO_DEBUG: "1"
       ALLOW_FICTITIOUS_DEMO_SEED: "1"

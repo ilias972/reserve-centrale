@@ -50,6 +50,23 @@ def create_manager(language):
     return password
 
 
+def codespace_address(port):
+    """Address given by GitHub Codespaces to its visitor, or None on an ordinary computer."""
+    name = os.environ.get("CODESPACE_NAME")
+    domain = os.environ.get("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
+    return f"https://{name}-{port}.{domain}" if name else None
+
+
+def trust_codespace(settings, address, port):
+    """GitHub passes the visitor's requests on as if they came from localhost."""
+    settings.ALLOWED_HOSTS = [*settings.ALLOWED_HOSTS, address.removeprefix("https://")]
+    settings.CSRF_TRUSTED_ORIGINS = [
+        address,
+        f"https://localhost:{port}",
+        f"http://localhost:{port}",
+    ]
+
+
 def main():
     if os.environ.get("ALLOW_FICTITIOUS_DEMO_SEED") != "1":
         raise SystemExit("Start the demo with: docker compose up")
@@ -71,6 +88,10 @@ def main():
         raise SystemExit(f"DEMO_LANGUAGE must be one of: {', '.join(dict(settings.LANGUAGES))}")
     # The first page opens in the same language as the demo data.
     settings.LANGUAGE_CODE = language
+    port = os.environ.get("DEMO_PORT", "8000")
+    codespace = codespace_address(port)
+    if codespace:
+        trust_codespace(settings, codespace, port)
 
     print("Creating the database...")
     run("migrate", "--noinput")
@@ -92,10 +113,14 @@ def main():
 
     line = "-" * 68
     print(line)
-    print(f"Demo ready: http://127.0.0.1:{os.environ.get('DEMO_PORT', '8000')}/connexion\n")
+    print(f"Demo ready: {codespace or f'http://127.0.0.1:{port}'}/connexion\n")
     for username, value in accounts:
         print(f"{username:<18}{value}")
-    print("\nFictitious data only. Press Ctrl+C to stop; nothing is kept.")
+    print("\nFictitious data only.", end=" ")
+    if codespace:
+        print("When you are done, delete this codespace:\nhttps://github.com/codespaces")
+    else:
+        print("Press Ctrl+C to stop; nothing is kept.")
     print(line)
 
     # Listens inside the container; docker-compose.yml publishes it on 127.0.0.1 only.

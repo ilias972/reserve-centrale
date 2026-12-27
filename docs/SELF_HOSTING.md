@@ -1,6 +1,6 @@
 # Install it on your own server
 
-This guide sets up a lasting installation for one organisation, on one Linux server, with Docker. To take a quick look first, use the [demo](../README.md#try-it-with-docker): it needs no configuration and keeps nothing.
+This guide sets up a lasting installation for one organisation, on one Linux server, with Docker. To take a quick look first, use the [demo](../README.md#try-it): it needs no configuration and keeps nothing.
 
 The application is still an experimental release. Read the [limitations](LIMITATIONS.md) before you rely on it.
 

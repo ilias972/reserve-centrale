@@ -6,7 +6,7 @@ The application is still an experimental release. Read the [limitations](LIMITAT
 
 ## What you need
 
-- A Linux server with Git and [Docker](https://docs.docker.com/engine/install/). The application uses about 250 MB of memory at rest.
+- A Linux server with Git and [Docker](https://docs.docker.com/engine/install/), with a 64-bit x86 or ARM processor. The application uses about 250 MB of memory at rest.
 - To reach it from the internet: a domain name that points to the server, with ports 80 and 443 open. The HTTPS certificate is then created and renewed automatically.
 - To use it only inside your building: the fixed address of the server on your local network, such as `192.168.1.20`.
 
@@ -17,13 +17,13 @@ Replace `stock.example.org` with your domain name or the server's address, and `
 ```sh
 git clone https://github.com/ilias972/reserve-centrale.git
 cd reserve-centrale
-git switch --detach v0.3.0
+git switch --detach v0.4.0
 cd deploy
 ./setup.sh stock.example.org Europe/Paris
-docker compose up -d --build
+docker compose up -d
 ```
 
-`setup.sh` creates the file `deploy/.env` with new random secrets. The last command returns when the application is ready. Then create the manager account:
+`setup.sh` creates the file `deploy/.env` with new random secrets. The last command downloads the application and returns when it is ready. Then create the manager account:
 
 ```sh
 docker compose run --rm tools bootstrap_admin --username manager --display-name "Stock manager" --confirm
@@ -82,18 +82,21 @@ Read the [release notes](https://github.com/ilias972/reserve-centrale/releases) 
 
 ```sh
 git fetch --tags
-git switch --detach v0.4.0
-docker compose up -d --build
+git switch --detach v0.5.0
+docker compose pull
+docker compose up -d
 ```
 
 The database is updated when the application starts. To go back, switch to the previous version and restore the backup.
 
-About once a month, also install the security fixes for PostgreSQL, Caddy and Python:
+About once a month, also run the last two commands without changing the version. They install the security fixes for PostgreSQL, Caddy and Python.
+
+### Use your own build
+
+GitHub builds the image from the code of each release and publishes it as `ghcr.io/ilias972/reserve-centrale`. To build it on your server instead, for example with your own changes, run this command before `docker compose up -d` and leave out `docker compose pull`:
 
 ```sh
-docker compose pull db proxy
 docker compose build --pull
-docker compose up -d
 ```
 
 ## Everyday commands

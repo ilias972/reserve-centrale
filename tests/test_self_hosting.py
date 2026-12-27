@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+import tomllib
 
 from django.conf import settings
 from django.http import HttpResponse
@@ -24,6 +25,17 @@ print(json.dumps({
     "zone": s.TIME_ZONE,
 }))
 """
+
+
+class VersionTests(SimpleTestCase):
+    def test_the_guide_installs_the_image_of_this_version(self):
+        def read(name):
+            return (settings.BASE_DIR / name).read_text()
+
+        version = tomllib.loads(read("pyproject.toml"))["project"]["version"]
+        image = f"  image: ghcr.io/ilias972/reserve-centrale:{version}\n"
+        self.assertIn(image, read("deploy/docker-compose.yml"))
+        self.assertIn(f"git switch --detach v{version}\ncd deploy\n", read("docs/SELF_HOSTING.md"))
 
 
 class ProductionSettingsTests(SimpleTestCase):

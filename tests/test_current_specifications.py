@@ -54,7 +54,7 @@ class PublicDocumentationTests(SimpleTestCase):
         readme = (ROOT / "README.md").read_text()
         asset_notes = (ROOT / "tests/assets/README.md").read_text()
         self.assertIn("MIT License", license_text)
-        self.assertIn("Copyright (c) 2026 Ilias El Baghdadi", license_text)
+        self.assertIn("Copyright (c) 2026 Ilias (ilias972)", license_text)
         self.assertNotIn("Scope and third-party materials", license_text)
         self.assertTrue(license_text.rstrip().endswith("SOFTWARE."))
         self.assertIn("LUCIDE-LICENSE.txt", notices)

@@ -142,7 +142,7 @@ See [Limitations](docs/LIMITATIONS.md) before evaluating the software for operat
 
 ## About this project
 
-Réserve centrale is made by one person, Ilias El Baghdadi, with the help of AI. The code is public, and every change must pass the automated tests before it reaches the main branch. If something looks wrong, please [open an issue](https://github.com/ilias972/reserve-centrale/issues/new/choose).
+Réserve centrale is made by one person, Ilias (ilias972), with the help of AI. The code is public, and every change must pass the automated tests before it reaches the main branch. If something looks wrong, please [open an issue](https://github.com/ilias972/reserve-centrale/issues/new/choose).
 
 ## License, third-party notices and security
 
